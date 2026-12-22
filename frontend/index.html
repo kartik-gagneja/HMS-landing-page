@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="HMS — the calm, connected operating system for modern hotels." />
+    <title>HMS — Run a hotel you're proud of</title>
+    <link rel="preload" href="/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // Start the visible poster alongside the app bundle, without fetching other routes' media.
+      const films = new Map([['/', '/hotel'], ['/solutions', '/hotel'], ['/contact', '/stays/lobby'], ['/platform', '/stays/dusk']]);
+      const film = films.get(location.pathname.replace(/\/$/, '') || '/');
+      if (film) {
+        const poster = document.createElement('link');
+        poster.rel = 'preload';
+        poster.as = 'image';
+        poster.fetchPriority = 'high';
+        poster.href = film + (matchMedia('(max-width: 640px)').matches ? '-800.webp' : '.webp');
+        document.head.append(poster);
+      }
+    </script>
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition { navigation: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
