@@ -1,0 +1,234 @@
+.features-page {
+  --edge: max(6vw, (100vw - 1440px) / 2);
+  --bar: 76px;
+  --deep: #0c3027;
+  --accent: #116546;
+  --copy: #425d52;
+  --rule: #203f332e;
+  display: block;
+  background: #fafaf6;
+  color: #10271f;
+  font-size: clamp(16px, 1.15vw, 19px);
+  line-height: 1.65;
+}
+.features-page :where(h1, h2, h3, p, ul) {
+  margin: 0;
+}
+.features-page h2 {
+  font: 550 clamp(40px, 4.2vw, 72px)/1.04 var(--body);
+  letter-spacing: -0.057em;
+  text-wrap: balance;
+}
+.features-page :focus-visible {
+  outline: 3px solid #43b68b;
+  outline-offset: 4px;
+}
+.guide-caption {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font: 650 12px/1.5 var(--body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.guide-caption::before {
+  content: '';
+  width: 42px;
+  height: 1px;
+  background: currentColor;
+}
+.guide-hero {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(590px, 79svh, 890px);
+  padding: 145px var(--edge) 76px;
+  display: grid;
+  align-items: center;
+  background: var(--dark);
+  color: white;
+}
+.guide-hero img,
+.guide-hero::after {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+.guide-hero::after {
+  content: '';
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #031f1cf5, #072620a8 40%, #03191128 77%),
+    linear-gradient(#061c1b7d, transparent 35%, #071d1777);
+}
+.guide-hero .guide-caption {
+  color: var(--mint);
+}
+.guide-hero h1 {
+  margin-block: 24px;
+  font: 600 clamp(70px, 7.45vw, 125px)/0.99 var(--body);
+  letter-spacing: -0.069em;
+}
+.guide-hero h1 + p {
+  max-width: 500px;
+  color: #f2faf6;
+  font-size: clamp(17px, 1.35vw, 22px);
+}
+.guide-hero button {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 24px;
+  border-radius: 40px;
+  color: var(--dark);
+  background: var(--mint);
+  margin-top: 32px;
+  height: 52px;
+  font: 600 15px var(--body);
+  transition: background 0.25s;
+}
+.guide-hero button span {
+  font-size: 21px;
+  transition: transform 0.25s;
+}
+.guide-hero button:hover {
+  background: #ceffe8;
+}
+.guide-hero button:hover span {
+  transform: translateY(3px);
+}
+
+/* The chapter index stays below the global header while the story scrolls. */
+.guide-index {
+  position: sticky;
+  top: var(--bar);
+  z-index: 5;
+  background: #fafcf8f5;
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid #d3e2d9;
+  padding-inline: var(--edge);
+  color: var(--deep);
+}
+.guide-index > div {
+  display: flex;
+  justify-content: space-between;
+}
+.guide-index a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 70px;
+  font: 550 clamp(14px, 1.05vw, 17px) var(--body);
+  color: #476155;
+  transition: color 0.2s;
+}
+.guide-index a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: #11744f;
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+.guide-index a:is(:hover, [aria-current]) {
+  color: #08643f;
+}
+.guide-index a:is(:hover, [aria-current])::after {
+  transform: scaleX(1);
+}
+.guide-index select {
+  display: none;
+}
+.guide-end {
+  background: var(--deep);
+  color: white;
+  padding: clamp(80px, 9vw, 160px) var(--edge);
+  text-align: center;
+}
+.guide-end h2 {
+  max-width: 18ch;
+  margin-inline: auto;
+}
+.guide-end button {
+  margin-top: 32px;
+  padding: 16px 26px;
+  font-size: 15px;
+}
+
+@media (max-width: 1080px) {
+  .features-page {
+    --bar: 72px;
+  }
+}
+@media (max-width: 960px) {
+  .guide-index > div {
+    display: none;
+  }
+  .guide-index select {
+    display: block;
+    width: 100%;
+    height: 54px;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: 600 16px var(--body);
+  }
+}
+@media (max-width: 640px) {
+  .guide-hero {
+    padding-block: 145px 66px;
+    min-height: 76svh;
+  }
+  .guide-hero img {
+    object-position: 61% center;
+  }
+  .guide-hero h1 {
+    font-size: clamp(46px, 13.6vw, 78px);
+  }
+  .guide-hero::after {
+    background: linear-gradient(180deg, #041d18a3, #071d1878 30%, #031b17ed);
+  }
+  .features-page h2 {
+    font-size: clamp(33px, 8.45vw, 46px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guide-hero img {
+    animation: guide-open 1.65s ease-out;
+  }
+  .guide-hero > div > * {
+    animation: guide-slide 0.75s cubic-bezier(0.18, 0.75, 0.2, 1) backwards;
+  }
+  .guide-hero h1 {
+    animation-delay: 0.08s;
+  }
+  .guide-hero h1 + p {
+    animation-delay: 0.16s;
+  }
+  .guide-hero button {
+    animation-delay: 0.24s;
+  }
+}
+@keyframes guide-open {
+  from {
+    transform: scale(1.06);
+  }
+}
+@keyframes guide-slide {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .features-page * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

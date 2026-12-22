@@ -1,0 +1,238 @@
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 8px;
+  background: var(--mint);
+  color: var(--dark);
+  font-size: 15px;
+  font-weight: 700;
+}
+.section-kicker {
+  font-family: var(--body);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+.modal-backdrop {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  background: rgba(6, 17, 14, 0.75);
+  backdrop-filter: blur(12px);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+.demo-modal {
+  width: min(800px, 100%);
+  min-height: 520px;
+  background: var(--paper);
+  border-radius: 16px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  position: relative;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+
+.close-modal {
+  position: absolute;
+  z-index: 2;
+  right: 18px;
+  top: 14px;
+  font-size: 26px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.modal-aside {
+  padding: 35px;
+  background: var(--dark);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-aside .modal-step {
+  font: 10px var(--body);
+  color: var(--mint);
+  margin-top: 55px;
+}
+
+.modal-aside > div {
+  margin-top: auto;
+}
+
+.modal-aside h3 {
+  font-size: 39px;
+}
+
+.modal-aside p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 23px;
+}
+
+.modal-aside-foot {
+  font: 9px var(--body);
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: auto;
+}
+
+.modal-form {
+  padding: 52px 45px 30px;
+}
+
+.form-progress {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 35px;
+}
+
+.form-progress i {
+  height: 3px;
+  flex: 1;
+  background: #dfe8e2;
+  border-radius: 2px;
+}
+
+.form-progress i.done {
+  background: #4daf8a;
+}
+
+.modal-form h2 {
+  font-size: 38px;
+  margin: 15px 0 30px;
+}
+
+.form-fields {
+  display: grid;
+  gap: 17px;
+}
+
+.form-fields label {
+  font-size: 10px;
+  color: #77857e;
+  display: grid;
+  gap: 7px;
+}
+
+.form-fields input,
+.form-fields select {
+  border: 0;
+  border-bottom: 1px solid #d2ddd6;
+  background: transparent;
+  padding: 9px 0;
+  outline: 0;
+  font: 14px var(--body);
+  color: var(--ink);
+  width: 100%;
+}
+
+.form-fields input:focus,
+.form-fields select:focus {
+  border-color: #3f9f7c;
+}
+
+.optional {
+  font-size: 9px;
+  color: #a3ada7;
+  margin-left: 4px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.back-button {
+  font-size: 11px;
+  color: #708078;
+}
+
+.privacy-note {
+  display: block;
+  text-align: right;
+  color: #a0aaa5;
+  font-size: 9px;
+  margin-top: 18px;
+}
+
+.success-state {
+  grid-column: 1/-1;
+  padding: 75px 55px;
+  text-align: center;
+  display: grid;
+  place-items: center;
+}
+
+.success-icon {
+  width: 56px;
+  height: 56px;
+  background: var(--mint);
+  color: var(--dark);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 25px;
+  margin-bottom: 25px;
+}
+
+.success-state h2 {
+  font-size: 51px;
+  margin: 18px 0;
+}
+
+.success-state p {
+  max-width: 360px;
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 13px;
+  margin-bottom: 28px;
+}
+
+@media (max-width: 700px) {
+  .demo-modal {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .modal-aside {
+    min-height: 210px;
+    padding: 25px;
+  }
+  .modal-aside .modal-step {
+    margin-top: 28px;
+  }
+  .modal-aside > div {
+    margin-top: 25px;
+  }
+  .modal-aside h3 {
+    font-size: 30px;
+  }
+  .modal-aside p,
+  .modal-aside-foot {
+    display: none;
+  }
+  .modal-form {
+    padding: 30px 25px;
+  }
+  .modal-form h2 {
+    font-size: 31px;
+  }
+  .close-modal {
+    color: #fff;
+  }
+  .success-state {
+    padding: 65px 25px;
+  }
+  .success-state h2 {
+    font-size: 39px;
+  }
+}

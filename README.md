@@ -1,8 +1,8 @@
-﻿# StayMatrix marketing site
+# StayMatrix marketing site
 
 Use Node.js 24 and npm. In `frontend`, run `npm ci` and `npm run dev`. To preview a production build, run `npm run build` followed by `npm run preview`.
 
-The React site includes /platform, /features, /faq and /contact. Both Vite commands load the marketing enquiry handler. The separate hotel management application and its authentication backend are unchanged.
+Platform is available at / and /platform. The other pages are /features, /solutions, /faq and /contact. Both Vite commands load the marketing enquiry handler. The separate hotel management application and its authentication backend are unchanged.
 
 ## Configuration
 
