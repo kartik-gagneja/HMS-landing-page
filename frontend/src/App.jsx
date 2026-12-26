@@ -1,3 +1,4 @@
+import Assistant from './components/Assistant';
 import { Suspense, useEffect, useState } from 'react';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
@@ -6,8 +7,46 @@ import { page, route } from './routes';
 
 const Page = page.component;
 
-// Wait for the lazy page to mount before resolving anchors and observing sections.
+// Only hide the closed launcher when it would overlap a form or an FAQ toggle.
+function useLauncherClearance() {
+  useEffect(() => {
+    const page = document.querySelector('main');
+    const controls = page?.querySelectorAll('#enquiry, .help-question button');
+    if (!controls?.length) return;
+
+    let observer;
+    function observeCorner() {
+      observer?.disconnect();
+      const overlapping = new Set();
+      const top = Math.max(0, window.innerHeight - 80);
+      const left = Math.max(0, window.innerWidth - 128);
+      observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) overlapping.add(entry.target);
+          else overlapping.delete(entry.target);
+        }
+        page.classList.toggle('near-chat', overlapping.size > 0);
+      }, { rootMargin: '-' + top + 'px 0px 0px -' + left + 'px' });
+      page.querySelectorAll('#enquiry, .help-question button').forEach(el => observer.observe(el));
+    }
+
+    observeCorner();
+    // FAQ filters replace the current set of questions without changing routes.
+    const updates = new MutationObserver(observeCorner);
+    const library = page.querySelector('.help-library');
+    if (library) updates.observe(library, { childList: true, subtree: true });
+    window.addEventListener('resize', observeCorner);
+    return () => {
+      updates.disconnect();
+      observer.disconnect();
+      window.removeEventListener('resize', observeCorner);
+      page.classList.remove('near-chat');
+    };
+  }, []);
+}
+
 function PageEffects() {
+  useLauncherClearance();
   useEffect(() => {
     document.title = page.title + ' | StayMatrix';
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
@@ -81,6 +120,7 @@ export default function App() {
         <Page openDemo={openDemo} reduceMotion={reduceMotion} />
         <Footer />
       </Suspense>
+      {!demoOpen && <Assistant openDemo={openDemo} />}
       {demoOpen && <DemoModal closeDemo={() => setDemoOpen(false)} form={form} update={update} />}
     </>
   );

@@ -12,16 +12,16 @@ const links = Object.fromEntries(navigation.map((item) => [item.id, item]));
 export const modules = [
   {
     ...links['front-office'],
-    photo: 'office',
-    alt: 'A hotel reception desk ready for arriving guests',
+    photo: 'lake-reception',
+    alt: 'lake hotel reception',
     intro:
       'An early arrival needs a room while another guest asks to stay longer. Check the day’s movements, find a suitable room and update the stay without losing track of the next arrival.',
     screens: frontOffice,
   },
   {
     ...links['reservations'],
-    photo: 'suite',
-    alt: 'A sunlit suite with a view across the hills',
+    photo: 'lake-suite',
+    alt: 'lake hotel suite',
     intro:
       'Guests can explore availability online before they call. At the desk, staff can check the same dates, arrange a group stay and keep track of each booking as it moves from confirmation to departure.',
     screens: [
@@ -42,8 +42,8 @@ export const modules = [
   },
   {
     ...links['guests'],
-    photo: 'guests',
-    alt: 'A receptionist handing a key card to a guest',
+    photo: 'pink-lounge',
+    alt: 'pink hotel lounge',
     intro:
       'A returning guest should feel familiar even when a different person is on duty. Start with a name or phone number, check earlier visits and connect the next stay to the right profile.',
     screens: [
@@ -63,32 +63,32 @@ export const modules = [
   },
   {
     ...links['billing'],
-    photo: 'billing',
-    alt: 'A guest presenting a payment card at reception',
+    photo: 'desert-reception',
+    alt: 'desert hotel reception',
     intro:
       'Set the price before the stay and explain the final bill at checkout. Your team can review the chosen room rate, check dining charges and see which payments have already been received.',
     screens: [billing, rates],
   },
   {
     ...links['restaurant'],
-    photo: 'restaurant',
-    alt: 'A server carrying freshly plated dishes',
+    photo: 'pink-dining',
+    alt: 'pink hotel dining',
     intro:
       'When a guest orders dinner, the restaurant and reception need to agree on the room, the order and the price. Keep the menu current and follow each order from the kitchen to the guest’s bill.',
     screens: [operationsById.restaurant, operationsById['menu-management']],
   },
   {
     ...links['housekeeping'],
-    photo: 'care',
-    alt: 'A housekeeper preparing a guest room',
+    photo: 'pink-suite',
+    alt: 'pink hotel suite',
     intro:
       'A vacant room may still need cleaning or a repair. Give each task an owner, follow the work and check the room’s status before handing over a key.',
     screens: [operationsById.housekeeping, operationsById.maintenance],
   },
   {
     ...links['inventory'],
-    photo: 'stock',
-    alt: 'Hotel linen folded and sorted on shelves',
+    photo: 'desert-suite',
+    alt: 'desert hotel suite',
     intro:
       'Fresh towels and toiletries are easy to overlook until a busy weekend. Track supplies in the units your staff actually use and see which items have reached their reorder level.',
     screens: [
@@ -109,8 +109,8 @@ export const modules = [
   },
   {
     ...links['administration'],
-    photo: 'team',
-    alt: 'A hotel team member delivering fresh linen',
+    photo: 'desert-dining',
+    alt: 'desert hotel dining',
     intro:
       'A job title describes a person’s work. An account role controls what they can access. Keep those decisions separate when someone joins the hotel, changes departments or leaves.',
     screens: [
@@ -141,8 +141,8 @@ export const modules = [
   },
   {
     ...links['reports'],
-    photo: 'performance',
-    alt: 'A manager comparing figures at a laptop',
+    photo: 'lake-lounge',
+    alt: 'lake hotel lounge',
     intro:
       'A full hotel and a profitable rate are different measures. Read occupancy alongside room revenue, collections and guest activity to understand what changed during a busy week.',
     screens: [

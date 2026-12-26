@@ -35,7 +35,7 @@ function ModuleIndex({ active, onSelect }) {
         onChange={(event) => onSelect(event.target.value)}
       >
         <option value="" disabled>
-          Explore all 9 modules
+          Explore All 9 Modules
         </option>
         {modules.map(({ id, title }) => (
           <option key={id} value={id}>
@@ -104,8 +104,8 @@ export default function FeaturesPage({ openDemo }) {
     <main className="features-page">
       <section className="guide-hero">
         <img
-          src="/tour/lobby-1600.webp"
-          srcSet="/tour/lobby-720.webp 720w, /tour/lobby-1600.webp 1600w"
+          src="/films/terrace.webp"
+          srcSet="/films/terrace-wide.webp 720w, /films/terrace.webp 1280w"
           sizes="100vw"
           alt=""
           fetchPriority="high"
@@ -113,13 +113,12 @@ export default function FeaturesPage({ openDemo }) {
         <div>
           <p className="guide-caption">StayMatrix features</p>
           <h1>
-            One stay.
+            From booking
             <br />
-            <em>Every detail.</em>
+            <em>to checkout.</em>
           </h1>
           <p>
-            Follow a booking from the first room search to the final invoice. Explore the screens your
-            team uses along the way.
+            Explore the screens your team uses to assign rooms, welcome guests and settle the final bill.
           </p>
           <button onClick={() => selectModule('front-office')}>
             Explore the modules <span aria-hidden="true">↓</span>

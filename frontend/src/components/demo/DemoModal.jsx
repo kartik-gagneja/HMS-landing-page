@@ -1,39 +1,74 @@
 import { useState } from 'react';
 import './DemoModal.css';
 
-// The two-step preview is separate from the enquiry form that submits to the server.
+import { sendEnquiry } from '../../sendEnquiry';
+import { validateEnquiry } from '../../enquiryValidation.mjs';
+
 export default function DemoModal({ closeDemo, form, update }) {
   const [demoStep, setDemoStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
 
+  const [error, setError] = useState('');
+  const [sending, setSending] = useState(false);
+
+  async function submit(event) {
+    event.preventDefault();
+    if (sending) return;
+    const values = {
+      hotelName: form.property,
+      phone: form.phone,
+      email: form.email,
+      type: 'Request a demo',
+      message: 'Demo requested by ' + form.name.trim() + ' for ' + form.rooms + '.',
+    };
+    const issues = validateEnquiry(values);
+    setError('');
+    if (demoStep === 1) {
+      if (!form.name.trim()) return setError('Enter your name.');
+      if (issues.email || issues.phone) return setError(issues.email || issues.phone);
+      return setDemoStep(2);
+    }
+    if (issues.hotelName) return setError(issues.hotelName);
+    setSending(true);
+    try {
+      const result = await sendEnquiry(values);
+      if (result.errors) return setError(Object.values(result.errors)[0]);
+      setSubmitted(true);
+    } catch {
+      setError('We could not confirm your request. Please try again.');
+    } finally {
+      setSending(false);
+    }
+  }
+
   return (
     <div className="modal-backdrop" role="dialog" aria-modal="true">
       <div className="demo-modal">
-        <button className="close-modal" onClick={closeDemo}>
+        <button aria-label="Close demo request" className="close-modal" onClick={closeDemo}>
           ×
         </button>
         {submitted ? (
           <div className="success-state">
             <div className="success-icon">✓</div>
-            <span className="section-kicker">YOU'RE ALL SET</span>
+            <span className="section-kicker">You're All Set</span>
             <h2>
               We'll be in touch,
               <br />
               <em>{form.name || 'soon'}.</em>
             </h2>
             <p>
-              Thanks for your interest in HMS. Our team will reach out to schedule your personalised
+              Thanks for your interest in StayMatrix. Our team will reach out to schedule your personalised
               demo.
             </p>
             <button className="button button-dark" onClick={closeDemo}>
-              Back to HMS <span>↗</span>
+              Back to StayMatrix <span>↗</span>
             </button>
           </div>
         ) : (
           <>
             <div className="modal-aside">
               <span className="brand-mark">H</span>
-              <span className="modal-step">STEP {demoStep} OF 2</span>
+              <span className="modal-step">Step {demoStep} Of 2</span>
               <div>
                 <h3>
                   See what calm
@@ -42,39 +77,39 @@ export default function DemoModal({ closeDemo, form, update }) {
                 </h3>
                 <p>Tell us a little about your hotel and we'll tailor the demo to you.</p>
               </div>
-              <span className="modal-aside-foot">HMS / DEMO REQUEST</span>
+              <span className="modal-aside-foot">StayMatrix / Demo Request</span>
             </div>
-            <div className="modal-form">
+            <form noValidate className="modal-form" onSubmit={submit}>
               <div className="form-progress">
                 <i className={demoStep >= 1 ? 'done' : ''} />
                 <i className={demoStep >= 2 ? 'done' : ''} />
               </div>
               <span className="section-kicker">
-                {demoStep === 1 ? 'A LITTLE ABOUT YOU' : 'A LITTLE ABOUT YOUR HOTEL'}
+                {demoStep === 1 ? 'A Little About You' : 'A Little About Your Hotel'}
               </span>
               <h2>
                 {demoStep === 1
-                  ? 'Let’s get to know<br />each other.'
-                  : 'Tell us about<br />your property.'}
+                  ? 'Let’s get to know each other.'
+                  : 'Tell us about your property.'}
               </h2>
               {demoStep === 1 ? (
                 <div className="form-fields">
                   <label>
                     Your name
-                    <input value={form.name} onChange={update('name')} placeholder="e.g. Arjun Mehta" />
+                    <input required maxLength={100} value={form.name} onChange={update('name')} placeholder="e.g. Arjun Mehta" />
                   </label>
                   <label>
                     Work email
                     <input
                       value={form.email}
                       onChange={update('email')}
-                      type="email"
+                      required maxLength={254} type="email"
                       placeholder="you@yourhotel.com"
                     />
                   </label>
                   <label>
-                    Phone number <span className="optional">optional</span>
-                    <input value={form.phone} onChange={update('phone')} placeholder="+91 00000 00000" />
+                    Phone number
+                    <input required type="tel" maxLength={30} value={form.phone} onChange={update('phone')} placeholder="+91 00000 00000" />
                   </label>
                 </div>
               ) : (
@@ -82,14 +117,14 @@ export default function DemoModal({ closeDemo, form, update }) {
                   <label>
                     Property name
                     <input
-                      value={form.property}
+                      required readOnly={sending} maxLength={120} value={form.property}
                       onChange={update('property')}
                       placeholder="e.g. The Fern House"
                     />
                   </label>
                   <label>
                     How many rooms?
-                    <select value={form.rooms} onChange={update('rooms')}>
+                    <select disabled={sending} value={form.rooms} onChange={update('rooms')}>
                       <option>1–25 rooms</option>
                       <option>26–75 rooms</option>
                       <option>76–150 rooms</option>
@@ -100,19 +135,19 @@ export default function DemoModal({ closeDemo, form, update }) {
               )}
               <div className="form-actions">
                 {demoStep === 2 && (
-                  <button className="back-button" onClick={() => setDemoStep(1)}>
+                  <button type="button" disabled={sending} className="back-button" onClick={() => { setError(''); setDemoStep(1); }}>
                     ← Back
                   </button>
                 )}
                 <button
                   className="button button-dark"
-                  onClick={() => (demoStep === 1 ? setDemoStep(2) : setSubmitted(true))}
+                  type="submit" disabled={sending}
                 >
-                  {demoStep === 1 ? 'Next step' : 'Request my demo'} <span>↗</span>
+                  {demoStep === 1 ? 'Next step' : sending ? 'Sending...' : 'Request my demo'} <span>↗</span>
                 </button>
               </div>
-              <small className="privacy-note">By continuing, you agree to our privacy policy.</small>
-            </div>
+              {error && <p role="alert">{error}</p>}
+            </form>
           </>
         )}
       </div>

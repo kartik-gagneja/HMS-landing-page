@@ -4,7 +4,10 @@ import './StoryFilm.css';
 // A poster can paint immediately. Attach a stream only for a visible, active film.
 export default function StoryFilm({ source, className, reduceMotion, priority = false }) {
   const video = useRef(null);
-  const poster = source + (matchMedia('(max-width: 640px)').matches ? '-800.webp' : '.webp');
+  // Keep the same encode through rotation to avoid restarting an active loop.
+  const portrait = useRef(matchMedia('(max-width: 640px) and (orientation: portrait)').matches);
+  const base = source + (portrait.current ? '-mobile' : '');
+  const poster = base + '.webp';
 
   useEffect(() => {
     const film = video.current;
@@ -23,17 +26,8 @@ export default function StoryFilm({ source, className, reduceMotion, priority = 
         film.pause();
         return;
       }
-      if (!film.src) {
-        film.src = source + (film.canPlayType('video/webm; codecs="vp9"') ? '.webm' : '.mp4');
-      }
+      if (!film.src) film.src = base + '.mp4';
       film.play().catch(() => {}); // Autoplay policy may leave the poster in place.
-    }
-
-    function fallback() {
-      if (film.src.endsWith('.webm') && visible) {
-        film.src = source + '.mp4';
-        sync();
-      }
     }
 
     const observer = new IntersectionObserver(([entry]) => {
@@ -45,22 +39,22 @@ export default function StoryFilm({ source, className, reduceMotion, priority = 
     window.addEventListener('load', sync);
     document.addEventListener('visibilitychange', sync);
     connection?.addEventListener('change', sync);
-    film.addEventListener('error', fallback);
     return () => {
       observer.disconnect();
       window.removeEventListener('load', sync);
       document.removeEventListener('visibilitychange', sync);
       connection?.removeEventListener('change', sync);
-      film.removeEventListener('error', fallback);
       film.pause();
     };
-  }, [source, poster, reduceMotion]);
+  }, [base, poster, reduceMotion]);
 
   return (
     <video
       ref={video}
       className={className}
       muted
+      controls={false}
+      disablePictureInPicture
       playsInline
       loop
       aria-hidden="true"

@@ -111,8 +111,8 @@ export default function FaqPage({ openDemo }) {
     <main className="help-page">
       <section className="help-hero" aria-labelledby="help-title">
         <img
-          src="/tour/office-1600.webp"
-          srcSet="/tour/office-720.webp 720w, /tour/office-1600.webp 1600w"
+          src="/films/reception.webp"
+          srcSet="/films/reception-wide.webp 720w, /films/reception.webp 1280w"
           sizes="100vw"
           alt=""
           fetchPriority="high"
@@ -120,7 +120,7 @@ export default function FaqPage({ openDemo }) {
         <div>
           <p className="help-label">StayMatrix · Frequently asked questions</p>
           <h1 id="help-title">
-            How can we <em>help?</em>
+            How can we <em>help you?</em>
           </h1>
           <div role="search" className="help-search">
             <svg
@@ -141,7 +141,7 @@ export default function FaqPage({ openDemo }) {
               value={query}
               aria-label="Search questions and answers"
               aria-controls="help-results"
-              placeholder="Search bookings, invoices, room status…"
+              placeholder="Search by topic or question…"
               onChange={(event) => updateSearch(event.target.value)}
               onKeyDown={(event) => {
                 if (event.key === 'Escape') clearSearch();
@@ -195,8 +195,9 @@ export default function FaqPage({ openDemo }) {
       <section className="help-support" data-reveal>
         <div className="help-photo">
           <img
-            src="/stays/14025913.webp"
-            alt="Reception desk in a timber-framed resort lobby"
+            src="/films/courtyard.webp"
+            srcSet="/films/courtyard-wide.webp 720w, /films/courtyard.webp 1280w"
+            alt="A Jaipur courtyard with a reflecting pool"
             loading="lazy"
           />
         </div>

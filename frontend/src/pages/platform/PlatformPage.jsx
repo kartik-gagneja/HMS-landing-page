@@ -7,22 +7,22 @@ const moments = [
     time: '10:30',
     title: 'A guest asks for a late checkout',
     text: 'An extra hour changes the cleaning schedule and the next arrival. With the stay dates and room status in view, reception can check what is possible before making a promise.',
-    photo: '3771811',
-    alt: 'Hotel receptionist beside a brass service bell',
+    photo: 'desert-reception',
+    alt: 'A sandstone reception desk',
   },
   {
     time: '14:00',
     title: 'A family arrives early',
     text: 'An empty room may still need fresh linen or a repair. The front desk can check housekeeping tasks and maintenance tickets to see which rooms are ready for guests.',
-    photo: '1611892440504-42a792e24d32',
-    alt: 'A freshly prepared suite overlooking a garden',
+    photo: 'lake-suite',
+    alt: 'A lakeside hotel suite',
   },
   {
     time: '21:15',
     title: 'The night shift takes over',
     text: 'A late arrival is still on the way and a guest has charged dinner to their room. The next shift can find the booking and review the charges without piecing together messages from earlier in the day.',
-    photo: '14036251',
-    alt: 'An illuminated reception desk in a dark hotel lobby',
+    photo: 'pink-lobby',
+    alt: 'A pink hotel lobby with ornate arches',
   },
 ];
 
@@ -31,9 +31,9 @@ function HotelDay() {
   return (
     <section className="day-story story-wrap story-space" aria-labelledby="day-title">
       <div data-reveal>
-        <p className="story-label">Understanding hospitality</p>
+        <p className="story-label">At the front desk</p>
         <h2 id="day-title">
-          One day at <em>the desk.</em>
+          A day in <em>reception.</em>
         </h2>
         <p className="story-body">
           A guest makes one request. Several teams may need to act on it. See how a single day unfolds
@@ -62,7 +62,7 @@ function HotelDay() {
             key={photo}
             className={current === index ? 'selected' : ''}
             loading="lazy"
-            src={`/stays/${photo}.webp`}
+            src={`/interiors/${photo}.webp`}
             alt={alt}
             aria-hidden={current !== index}
           />
@@ -75,27 +75,27 @@ function HotelDay() {
 const properties = [
   [
     'Independent hotels',
-    '/stays/10890612.webp',
+    '/interiors/desert-lounge.webp',
     'A small team can handle bookings, check-ins and payments at the same desk, even when one person covers several roles.',
   ],
   [
     'Boutique stays',
-    '/1578683010236-d716f9a3f461.webp',
+    '/interiors/pink-suite.webp',
     'Look up a returning guest’s past stays and use that context to make their next welcome more personal.',
   ],
   [
     'Resorts',
-    '/1566073771259-6a8506099945.webp',
+    '/interiors/lake-dining.webp',
     'Coordinate rooms across the property and connect room-service orders to the right guest bill.',
   ],
   [
     'Business hotels',
-    '/stays/5157828.webp',
+    '/interiors/lake-reception.webp',
     'Prepare for the morning departure rush by checking outstanding balances and reviewing invoices before guests reach reception.',
   ],
   [
     'Hotel groups',
-    '/stays/1571896349842-33c89424de2d.webp',
+    '/interiors/pink-dining.webp',
     'Give teams a consistent way to record arrivals, follow up on repairs and review daily performance as new properties open.',
   ],
 ];
@@ -132,7 +132,7 @@ function PropertyGallery() {
                       loading="lazy"
                       decoding="async"
                       src={photo}
-                      srcSet={photo.replace('.webp', '-800.webp') + ' 800w, ' + photo + ' 1600w'}
+                      srcSet={photo.replace('.webp', '-480.webp') + ' 480w, ' + photo + ' 756w'}
                       sizes="(max-width: 850px) 80vw, 39vw"
                       alt=""
                     />
@@ -153,15 +153,14 @@ export default function PlatformPage({ openDemo, reduceMotion }) {
   return (
     <main className="platform-page">
       <section className="story-hero story-film">
-        <StoryFilm source="/stays/dusk" reduceMotion={reduceMotion} priority />
+        <StoryFilm source="/films/courtyard" reduceMotion={reduceMotion} priority />
         <div className="story-wrap">
           <p className="story-label">The StayMatrix platform</p>
           <h1>
-            <span>Complete Control.</span> <span>Connected Hospitality.</span>
+            <span>One hotel.</span> <span>One connected team.</span>
           </h1>
           <p>
-            From the first reservation to the final invoice, give every team a clear view of the same
-            stay.
+            Give reception, housekeeping and accounts the same view of every booking, from arrival to checkout.
           </p>
           <a href="/contact?type=demo#enquiry" className="button button-mint story-demo">
             Book a Demo <span aria-hidden="true">&#8599;</span>
@@ -177,9 +176,9 @@ export default function PlatformPage({ openDemo, reduceMotion }) {
           <div>
             <p className="story-label">About StayMatrix</p>
             <h2>
-              Every stay has
+              Behind every stay,
               <br />
-              <em>many hands.</em>
+              <em>a whole team.</em>
             </h2>
           </div>
           <div className="story-body">
@@ -188,18 +187,16 @@ export default function PlatformPage({ openDemo, reduceMotion }) {
               manage bookings and balance the books.
             </p>
             <p>
-              When reservations live in a spreadsheet, cleaning updates arrive by phone and payments sit
-              in a separate ledger, even a simple room change creates extra work. StayMatrix brings those
-              records together so the people taking over a shift can pick up where their colleagues left
-              off.
+              A room change updates the booking your colleagues rely on. The next shift can see which room to prepare and what the guest has already paid.
             </p>
           </div>
         </div>
         <div className="story-panorama">
           <img
-            src="/stays/14025913.webp"
+            src="/films/reception.webp"
+            srcSet="/films/reception-wide.webp 720w, /films/reception.webp 1280w"
             loading="lazy"
-            alt="Timber beams framing a spacious resort lobby and reception desk"
+            alt="A carved sandstone hotel reception desk"
           />
         </div>
       </section>
@@ -211,9 +208,9 @@ export default function PlatformPage({ openDemo, reduceMotion }) {
           <div>
             <p className="story-label">Hospitality meets technology</p>
             <h2>
-              What changes when
+              One booking,
               <br />
-              <em>teams share a record?</em>
+              <em>one shared record.</em>
             </h2>
           </div>
           <div className="story-body">
@@ -233,7 +230,7 @@ export default function PlatformPage({ openDemo, reduceMotion }) {
           </div>
         </div>
         <div className="story-wrap story-film story-interior" data-reveal>
-          <StoryFilm source="/hotel" reduceMotion={reduceMotion} />
+          <StoryFilm source="/films/terrace" reduceMotion={reduceMotion} />
         </div>
       </section>
 
@@ -265,7 +262,12 @@ export default function PlatformPage({ openDemo, reduceMotion }) {
       <PropertyGallery />
 
       <section className="story-finale">
-        <img loading="lazy" src="/stays/1542314831-068cd1dbfeeb.webp" alt="" />
+        <img
+          loading="lazy"
+          src="/films/suite.webp"
+          srcSet="/films/suite-wide.webp 720w, /films/suite.webp 1280w"
+          alt=""
+        />
         <div className="story-wrap" data-reveal>
           <p className="story-label">StayMatrix</p>
           <h2>

@@ -1,9 +1,9 @@
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import StoryFilm from '../../components/media/StoryFilm';
-import { enquiryTypes, validateEnquiry } from '../../enquiryValidation.mjs';
-import './ContactPage.css';
-
 import { email, phone, address, hours, socials } from '../../config/contactDetails';
+import ContactIcon from './ContactIcon';
+import EnquiryForm from './EnquiryForm';
+import './ContactPage.css';
 
 function ContactDetails() {
   return (
@@ -40,136 +40,17 @@ function ContactDetails() {
   );
 }
 
-const fields = [
-  { name: 'hotelName', label: 'Hotel name', autoComplete: 'organization', maxLength: 120 },
-  { name: 'email', label: 'Business email', type: 'email', autoComplete: 'email', maxLength: 254 },
-  { name: 'phone', label: 'Phone number', type: 'tel', autoComplete: 'tel', maxLength: 30 },
-  { name: 'type', label: 'Enquiry type' },
-  { name: 'message', label: 'Message', maxLength: 3000 },
+const shortcuts = [
+  ['Request a demo', 'Tell us which tasks you would like to see.'],
+  ['Pricing', 'Share your room count and number of properties.'],
+  ['Technical support', 'Tell us which screen you were using and what happened.'],
 ];
-
-function EnquiryForm({ formRef }) {
-  const initialType =
-    new URLSearchParams(location.search).get('type') === 'demo' ? 'Request a demo' : '';
-  const [errors, setErrors] = useState({});
-  const [sending, setSending] = useState(false);
-  const [feedback, setFeedback] = useState(null);
-
-  function showErrors(form, issues) {
-    setErrors(issues);
-    form.elements.namedItem(Object.keys(issues)[0])?.focus();
-  }
-
-  async function submit(event) {
-    event.preventDefault();
-    if (sending) return;
-    const form = event.currentTarget;
-    const values = Object.fromEntries(new FormData(form));
-    const issues = validateEnquiry(values);
-    setFeedback(null);
-    if (Object.keys(issues).length) return showErrors(form, issues);
-
-    setSending(true);
-    try {
-      const response = await fetch(import.meta.env.VITE_ENQUIRY_URL || '/api/enquiries', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(values),
-        signal: AbortSignal.timeout(15000),
-      });
-      const result = await response.json();
-      if (response.status === 422 && result.errors) return showErrors(form, result.errors);
-      // A static host may return its HTML fallback even for an unknown API route.
-      if (!response.ok || !result.id) throw new Error('Submission unconfirmed');
-      form.reset();
-      setErrors({});
-      setFeedback({
-        success: true,
-        text: 'Thank you. Your enquiry has been received. Reference: ' + result.id,
-      });
-    } catch {
-      setFeedback({
-        success: false,
-        text: 'We couldn’t confirm delivery. Your details are still here. Please try again.',
-      });
-    } finally {
-      setSending(false);
-    }
-  }
-
-  function clearFeedback(event) {
-    const name = event.target.name;
-    if (errors[name]) setErrors((current) => ({ ...current, [name]: null }));
-    setFeedback(null);
-  }
-
-  return (
-    <form
-      ref={formRef}
-      id="enquiry"
-      className="reach-form"
-      noValidate
-      onSubmit={submit}
-      onChange={clearFeedback}
-      aria-busy={sending}
-      aria-labelledby="enquiry-heading"
-    >
-      <h2 id="enquiry-heading">Send an enquiry</h2>
-      <p>All fields are required.</p>
-      <div className="reach-fields">
-        {fields.map(({ name, label, ...attributes }) => {
-          const control = {
-            name,
-            id: 'reach-' + name,
-            required: true,
-            ...attributes,
-            'aria-invalid': Boolean(errors[name]),
-            'aria-describedby': errors[name] ? name + '-error' : undefined,
-          };
-          return (
-            <div key={name}>
-              <label htmlFor={control.id}>{label}</label>
-              {name === 'type' ? (
-                <select {...control} defaultValue={initialType} disabled={sending}>
-                  <option value="" disabled>
-                    Select a topic
-                  </option>
-                  {enquiryTypes.map((type) => (
-                    <option key={type}>{type}</option>
-                  ))}
-                </select>
-              ) : name === 'message' ? (
-                <textarea
-                  {...control}
-                  rows={5}
-                  readOnly={sending}
-                  placeholder="What would you like to discuss?"
-                />
-              ) : (
-                <input {...control} readOnly={sending} />
-              )}
-              {errors[name] && <small id={name + '-error'}>{errors[name]}</small>}
-            </div>
-          );
-        })}
-      </div>
-      <button disabled={sending}>
-        {sending ? 'Sending…' : 'Send enquiry'} <span aria-hidden="true">↗</span>
-      </button>
-      {feedback && (
-        <p className="reach-feedback" role={feedback.success ? 'status' : 'alert'}>
-          {feedback.text}
-        </p>
-      )}
-    </form>
-  );
-}
 
 export default function ContactPage({ reduceMotion }) {
   const form = useRef(null);
-  function requestDemo() {
+  function selectTopic(value) {
     const topic = form.current.elements.namedItem('type');
-    topic.value = 'Request a demo';
+    topic.value = value;
     topic.dispatchEvent(new Event('change', { bubbles: true }));
     form.current.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth' });
     form.current.elements.namedItem('hotelName').focus({ preventScroll: true });
@@ -178,7 +59,7 @@ export default function ContactPage({ reduceMotion }) {
   return (
     <main className="reach-page">
       <section className="reach-hero story-film">
-        <StoryFilm source="/stays/lobby" reduceMotion={reduceMotion} priority />
+        <StoryFilm source="/films/reception" reduceMotion={reduceMotion} priority />
         <div>
           <p className="reach-caption">Contact StayMatrix</p>
           <h1>
@@ -187,28 +68,38 @@ export default function ContactPage({ reduceMotion }) {
             <em>your hotel.</em>
           </h1>
           <p>
-            Planning a new opening, comparing software or looking for help with StayMatrix? Tell us what
-            you need.
+            Ask about pricing, arrange a personal walkthrough or get help with StayMatrix.
           </p>
         </div>
       </section>
       <section className="reach-body">
-        <div className="reach-intro" data-reveal>
+        <div className="reach-intro">
           <p className="reach-caption">Get in touch</p>
-          <h2>How can we help?</h2>
-          <p>
-            For a product walkthrough, share your room count and a task you’d like to see. For support,
-            include the screen name and what happened. Please leave out passwords and guest details.
-          </p>
+          <h2>How can we <em>help?</em></h2>
           <ContactDetails />
+          <div className="reach-topics">
+            {shortcuts.map(([title, description]) => (
+              <button key={title} onClick={() => selectTopic(title)} aria-controls="enquiry">
+                <span className="reach-icon"><ContactIcon name={title} /></span>
+                <strong>{title}</strong>
+                <span className="reach-description">{description}</span>
+                <span className="reach-arrow" aria-hidden="true">&rarr;</span>
+              </button>
+            ))}
+          </div>
           <a href="/faq">
-            Browse frequently asked questions <span aria-hidden="true">↗</span>
+            Browse common questions <span aria-hidden="true">↗</span>
           </a>
         </div>
         <EnquiryForm formRef={form} />
       </section>
       <section className="reach-demo" data-reveal>
-        <img src="/stays/5157828.webp" alt="A light-filled hotel reception lounge" loading="lazy" />
+        <img
+          src="/films/terrace.webp"
+          srcSet="/films/terrace-wide.webp 720w, /films/terrace.webp 1280w"
+          alt="A lakeside dining terrace framed by painted arches"
+          loading="lazy"
+        />
         <div>
           <p className="reach-caption">A guided walkthrough</p>
           <h2>
@@ -218,7 +109,7 @@ export default function ContactPage({ reduceMotion }) {
             Choose a workflow, from a group arrival to the evening handover, and request a demo tailored
             to your property.
           </p>
-          <button onClick={requestDemo}>
+          <button onClick={() => selectTopic('Request a demo')}>
             Request a Demo <span aria-hidden="true">↗</span>
           </button>
         </div>

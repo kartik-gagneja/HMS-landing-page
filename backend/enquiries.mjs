@@ -45,8 +45,8 @@ export function enquiryHandler(file = process.env.ENQUIRY_DB_PATH || defaultFile
       return reply(400, { error: 'Invalid request' });
     }
 
-    if (!body || fields.some(key => typeof body[key] !== 'string'))
-      return reply(400, { error: 'Missing enquiry fields' });
+    if (!body || typeof body !== 'object' || Array.isArray(body))
+      return reply(400, { error: 'Expected an enquiry object' });
     const errors = validateEnquiry(body);
     if (Object.keys(errors).length) return reply(422, { errors });
 

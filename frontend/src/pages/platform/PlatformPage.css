@@ -19,7 +19,7 @@
 }
 .platform-page h3 {
   font: 600 clamp(22px, 2vw, 32px)/1.2 var(--body);
-  letter-spacing: -0.045em;
+  letter-spacing: -0.025em;
 }
 .platform-page :focus-visible {
   outline: 3px solid #49be8c;
@@ -35,9 +35,9 @@
   display: flex;
   gap: 16px;
   align-items: center;
-  text-transform: uppercase;
-  font: 650 12px/1.5 var(--body);
-  letter-spacing: 0.15em;
+  text-transform: capitalize;
+  font: 600 14px/1.5 var(--body);
+  letter-spacing: 0.075em;
   color: var(--fern);
 }
 .story-label::before {
@@ -92,8 +92,8 @@
   content: '';
   z-index: -1;
   background:
-    linear-gradient(180deg, #081c1b88, #041b191c 28%, #031d19aa 83%, #021815ee),
-    linear-gradient(90deg, #061c1aa6, #102c2310);
+    linear-gradient(180deg, #071c1959, #03171314 30%, #03171340 72%, #021815ba),
+    linear-gradient(90deg, #071d19d4, #071d19ad 43%, #102c2308 90%);
 }
 .story-hero .story-label,
 .story-tech .story-label,
@@ -103,7 +103,7 @@
   color: var(--mint);
 }
 .story-hero h1 {
-  font: 600 clamp(56px, 7.65vw, 127px)/1.04 var(--body);
+  font: 600 clamp(56px, 6.1vw, 127px)/1.04 var(--body);
   letter-spacing: -0.067em;
 }
 .story-hero h1 span {
@@ -235,7 +235,7 @@
   transform: scale(1.05);
   transition:
     opacity 0.55s,
-    transform 0.85s;
+    transform 0.85s var(--slide-ease);
 }
 .day-photo .selected {
   opacity: 1;
@@ -395,7 +395,7 @@
     padding: 128px 0;
   }
   .story-hero::after {
-    background: linear-gradient(180deg, #031c1980, #0219128c 65%, #011b17e0);
+    background: linear-gradient(180deg, #031c1966, #021912ba 38%, #021912b8 69%, #011b17c9);
   }
   .story-hero h1 {
     font-size: clamp(40px, 12.6vw, 74px);
@@ -404,7 +404,7 @@
     text-wrap: balance;
   }
   .story-label {
-    font-size: 10px;
+    font-size: 13px;
     gap: 10px;
   }
   .story-label::before {
@@ -457,7 +457,7 @@
   .day-step p,
   .platform-page .is-visible > :nth-child(2),
   .platform-page .is-visible .purpose-columns > div {
-    animation: story-rise 0.68s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    animation: story-rise 0.68s var(--slide-ease) backwards;
   }
   .story-hero h1 span:first-child {
     animation-delay: 0.1s;
@@ -482,7 +482,7 @@
 @keyframes story-rise {
   from {
     opacity: 0;
-    translate: 0 22px;
+    translate: 0 14px;
   }
 }
 @keyframes hotel-drift {
@@ -515,7 +515,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .story-demo {
-    animation: story-rise 0.65s ease-out 0.4s backwards;
+    animation: story-rise 0.65s var(--slide-ease) 0.4s backwards;
   }
   .story-demo::before {
     content: '';

@@ -395,11 +395,11 @@ body:has(.guide-dialog[open]) {
   .guide-notes,
   .guide-shot img,
   .guide-dialog[open] {
-    animation: guide-slide 0.38s ease-out;
+    animation: guide-slide 0.38s var(--slide-ease);
   }
   .chapter-layout.is-visible .chapter-intro > *,
   .chapter-layout.is-visible .guide-tabs button {
-    animation: guide-slide 0.55s ease-out backwards;
+    animation: guide-slide 0.55s var(--slide-ease) backwards;
   }
   .chapter-layout.is-visible h2 {
     animation-delay: 0.08s;

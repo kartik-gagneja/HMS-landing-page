@@ -11,8 +11,7 @@ export default function Footer() {
             StayMatrix
           </a>
           <p>
-            Connect reservations, guest service and hotel operations so every shift starts with a clear
-            view of the property.
+            Keep bookings, room status and guest payments together so each shift knows where to begin.
           </p>
           <a className="foot-demo" href="/contact?type=demo#enquiry">
             Book a Demo ↗

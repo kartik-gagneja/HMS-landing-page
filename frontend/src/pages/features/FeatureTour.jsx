@@ -86,8 +86,8 @@ export default function FeatureTour({ module, number, requestedScreen }) {
         </div>
         <div className="chapter-photo">
           <img
-            src={`/tour/${photo}-1600.webp`}
-            srcSet={`/tour/${photo}-720.webp 720w, /tour/${photo}-1600.webp 1600w`}
+            src={`/interiors/${photo}.webp`}
+            srcSet={`/interiors/${photo}-480.webp 480w, /interiors/${photo}.webp 756w`}
             sizes={number === 2 || number === 9 ? '100vw' : '(max-width: 850px) 100vw, 48vw'}
             alt={alt}
             loading="lazy"

@@ -4,7 +4,7 @@
   inset: 0 0 auto;
   z-index: 20;
   color: white;
-  background: transparent;
+  background: linear-gradient(#041e19a8, transparent);
   transition:
     background-color 0.3s,
     box-shadow 0.3s;

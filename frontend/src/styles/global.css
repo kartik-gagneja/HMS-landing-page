@@ -1,3 +1,6 @@
+@import '@fontsource/lora/latin-500.css';
+@import '@fontsource/lora/latin-500-italic.css';
+
 @font-face {
   font-family: 'Inter';
   font-style: normal;
@@ -16,6 +19,9 @@
   --muted: #465d54;
   --line: rgba(18, 32, 28, 0.12);
   --display: var(--body);
+  --editorial: Lora, Georgia, serif;
+  --slide-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ivory: #fffaf0;
   --body: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
@@ -125,10 +131,10 @@ samp {
 
 .motion-ready {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(18px);
   transition:
-    opacity 0.7s ease,
-    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+    opacity 0.55s ease,
+    transform 0.72s var(--slide-ease);
 }
 
 .motion-ready.is-visible {
@@ -175,4 +181,92 @@ samp {
   to {
     transform: scaleX(0.92);
   }
+}
+
+/* Apply case to the presentation only. Preserve API values, names and form input. */
+:where(h1, h2, h3, h4, h5, h6, button, label, dt, select, option, summary),
+a:not([href^="mailto:"], [href^="tel:"]),
+.mast-heading,
+.guide-dialog strong,
+.reach-details strong,
+#sm-chat > strong {
+  text-transform: capitalize;
+}
+
+input, textarea, p:not([class]), .success-state h2 em {
+  text-transform: none;
+}
+
+:where(button, a):focus-visible {
+  outline: 3px solid #4bb68d;
+  outline-offset: 4px;
+}
+
+:where(main) :is(.story-label, .guide-caption, .reach-caption, .help-label, .sm-label) {
+  font-size: clamp(0.875rem, 1vw, 1rem);
+  letter-spacing: 0.055em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main :is(.story-hero, .guide-hero, .sm-intro, .help-hero, .reach-hero) h1 em {
+    display: inline-block;
+    animation: title-enter 680ms var(--slide-ease) 140ms backwards;
+  }
+
+  @keyframes title-enter {
+    from { opacity: 0; transform: translateX(-14px); }
+  }
+}
+
+/* Keep product controls in Inter and give editorial headings a shared scale. */
+main > section[class] h1,
+main > section[class] h2 {
+  font-family: var(--editorial);
+  font-weight: 500;
+  letter-spacing: -0.032em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+main > section[class] h1 {
+  font-size: clamp(2.5rem, 5.7vw, 5.65rem);
+  color: var(--ivory);
+  text-shadow: 0 2px 16px #031d1959;
+}
+
+main > section[class] :is(h1, h2) em,
+main .story-hero h1 span:last-child {
+  font-style: italic;
+}
+
+main > section[class] h1 em,
+main .story-hero h1 span:last-child {
+  color: #d3f8e4;
+}
+
+main > section[class] h1 + p {
+  max-width: 48ch;
+  font-size: clamp(1rem, 1.27vw, 1.25rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+  color: #fffdf7;
+}
+
+main p {
+  text-wrap: pretty;
+}
+main section h2 {
+  overflow-wrap: break-word;
+}
+main :is(.story-body, .guide-notes, .help-answer, .sm-compare) p {
+  line-height: 1.72;
+}
+main :is(.story-film, .guide-hero, .help-hero) h1 + p {
+  text-shadow: 0 1px 6px #001b1770;
+}
+
+
+@media (max-width: 700px) {
+  main > section[class] h1 { font-size: clamp(1.95rem, 8.65vw, 3.5rem); }
+  main > section[class] h2 { font-size: clamp(1.8rem, 7.6vw, 2.5rem); }
 }

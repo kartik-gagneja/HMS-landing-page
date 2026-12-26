@@ -19,15 +19,15 @@
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, #041e18dc, transparent 95%),
+    linear-gradient(90deg, #041e18e0, #041e18a1 44%, transparent 94%),
     linear-gradient(#051e1a88, #051e1a33 52%, #051e1a99);
 }
 .sm-label,
 .sm-compare dt {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
+  letter-spacing: 0.075em;
+  text-transform: capitalize;
 }
 .sm-label {
   color: #a8efd1;
@@ -143,7 +143,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(transparent 24%, #031b14ed);
+  background: linear-gradient(transparent 12%, #031b1455 42%, #031b14f5);
   z-index: -1;
 }
 .sm-scene h3 {
@@ -151,9 +151,8 @@
   bottom: 8%;
   left: 7%;
   width: 86%;
-  font-size: clamp(32px, 3.25vw, 52px);
-  line-height: 1.08;
-  letter-spacing: -0.04em;
+  font: 500 clamp(28px, 2.8vw, 46px)/1.18 var(--editorial);
+  letter-spacing: -0.025em;
   color: white;
 }
 .sm-compare dl,
@@ -228,7 +227,7 @@
 @keyframes sm-slide {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(14px);
   }
 }
 @keyframes sm-pan {
@@ -245,7 +244,7 @@
   .sm-scene h3,
   .sm-work p,
   .sm-scene img {
-    animation: sm-slide 0.52s ease-out backwards;
+    animation: sm-slide 0.52s var(--slide-ease) backwards;
   }
   .sm-intro > p,
   .sm-compare dl div:nth-child(2) {
@@ -306,5 +305,11 @@
   .sm-tabs button {
     padding: 12px 5px;
     font-size: 13px;
+  }
+}
+
+@media (max-width: 700px) {
+  .solutions-page .story-film::after {
+    background: linear-gradient(#031d1870, #031d18c4 38%, #031d18b8 75%, #031d1855);
   }
 }

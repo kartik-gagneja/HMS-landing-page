@@ -8,14 +8,20 @@
     <link rel="preload" href="/inter.woff2" as="font" type="font/woff2" crossorigin />
     <script>
       // Start the visible poster alongside the app bundle, without fetching other routes' media.
-      const films = new Map([['/', '/stays/dusk'], ['/solutions', '/hotel'], ['/contact', '/stays/lobby'], ['/platform', '/stays/dusk']]);
+      const films = new Map([
+        ['/', 'courtyard'],
+        ['/platform', 'courtyard'],
+        ['/solutions', 'suite'],
+        ['/contact', 'reception'],
+      ]);
       const film = films.get(location.pathname.replace(/\/$/, '') || '/');
       if (film) {
         const poster = document.createElement('link');
         poster.rel = 'preload';
         poster.as = 'image';
         poster.fetchPriority = 'high';
-        poster.href = film + (matchMedia('(max-width: 640px)').matches ? '-800.webp' : '.webp');
+        const portrait = matchMedia('(max-width: 640px) and (orientation: portrait)').matches;
+        poster.href = '/films/' + film + (portrait ? '-mobile.webp' : '.webp');
         document.head.append(poster);
       }
     </script>

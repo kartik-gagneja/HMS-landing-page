@@ -27,7 +27,7 @@ function Workflow({ item }) {
 function Explorer() {
   const [selected, select] = useState(0);
   const item = solutions[selected];
-  const photo = '/tour/' + item.photo;
+  const photo = '/interiors/' + item.photo;
   // Keep keyboard focus on the active tab while the comparison changes.
   function navigate(event) {
     const tabs = event.currentTarget.children;
@@ -45,7 +45,7 @@ function Explorer() {
 
   return (
     <section className="sm-explore" id="solutions-explorer">
-      <h2 data-reveal>Where does your team need help?</h2>
+      <h2 data-reveal>Choose a task to explore</h2>
       <div className="sm-tabs" role="tablist" aria-label="Hotel solutions" onKeyDown={navigate}>
         {solutions.map(({ id, title }, index) => (
           <button
@@ -66,9 +66,9 @@ function Explorer() {
           <div className="sm-scene">
             <img
               key={photo}
-              src={photo + '-1600.webp'}
+              src={photo + '.webp'}
               loading="lazy"
-              srcSet={photo + '-720.webp 720w, ' + photo + '-1600.webp 1600w'}
+              srcSet={photo + '-480.webp 480w, ' + photo + '.webp 756w'}
               sizes="(max-width: 850px) 100vw, 42vw"
               alt={item.alt}
             />
@@ -102,22 +102,21 @@ export default function SolutionsPage({ openDemo, reduceMotion }) {
   return (
     <main className="solutions-page">
       <section className="story-film sm-intro">
-        <StoryFilm source="/hotel" priority reduceMotion={reduceMotion} />
+        <StoryFilm source="/films/suite" priority reduceMotion={reduceMotion} />
         <div className="sm-label">StayMatrix solutions</div>
         <h1>
-          The room is booked.
+          An early arrival.
           <br />
-          <em>Is it ready?</em>
+          <em>Is the room ready?</em>
         </h1>
         <p>
-          From an early arrival to the final bill, see how eight everyday hotel challenges play out
-          across your teams.
+          See how your teams handle eight everyday situations, from an early check-in to the evening handover.
         </p>
         <a href="#solutions-explorer">Explore solutions ↓</a>
       </section>
       <Explorer />
       <section className="story-film sm-end">
-        <StoryFilm source="/stays/dusk" reduceMotion={reduceMotion} />
+        <StoryFilm source="/films/courtyard" reduceMotion={reduceMotion} />
         <div data-reveal>
           <h2>
             Bring your team’s

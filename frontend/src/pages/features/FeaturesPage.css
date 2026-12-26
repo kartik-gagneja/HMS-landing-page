@@ -27,9 +27,9 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  font: 650 12px/1.5 var(--body);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font: 600 14px/1.5 var(--body);
+  letter-spacing: 0.075em;
+  text-transform: capitalize;
   color: var(--accent);
 }
 .guide-caption::before {
@@ -63,7 +63,7 @@
   content: '';
   z-index: -1;
   background:
-    linear-gradient(90deg, #031f1cf5, #072620a8 40%, #03191128 77%),
+    linear-gradient(90deg, #031f1cf5, #072620b0 40%, #03191128 77%),
     linear-gradient(#061c1b7d, transparent 35%, #071d1777);
 }
 .guide-hero .guide-caption {
@@ -192,7 +192,7 @@
     font-size: clamp(46px, 13.6vw, 78px);
   }
   .guide-hero::after {
-    background: linear-gradient(180deg, #041d18a3, #071d1878 30%, #031b17ed);
+    background: linear-gradient(180deg, #041d18a3, #071d18ba 38%, #031b17ed);
   }
   .features-page h2 {
     font-size: clamp(33px, 8.45vw, 46px);
@@ -203,7 +203,7 @@
     animation: guide-open 1.65s ease-out;
   }
   .guide-hero > div > * {
-    animation: guide-slide 0.75s cubic-bezier(0.18, 0.75, 0.2, 1) backwards;
+    animation: guide-slide 0.75s var(--slide-ease) backwards;
   }
   .guide-hero h1 {
     animation-delay: 0.08s;
@@ -223,7 +223,7 @@
 @keyframes guide-slide {
   from {
     opacity: 0;
-    translate: 0 18px;
+    translate: 0 14px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -17,9 +17,9 @@
   outline-offset: 4px;
 }
 .help-label {
-  font: 650 12px/1.5 var(--body);
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
+  font: 600 14px/1.5 var(--body);
+  text-transform: capitalize;
+  letter-spacing: 0.075em;
   color: var(--green);
 }
 .help-hero {
@@ -44,7 +44,7 @@
 .help-hero::after {
   content: '';
   z-index: -1;
-  background: linear-gradient(#051c1ae0, #092e25a8 52%, #021e18d4);
+  background: linear-gradient(#051c1a88, #09261dc2 44%, #021e1899);
 }
 .help-hero .help-label {
   color: #c3fadf;
@@ -173,8 +173,8 @@
 }
 .help-question button {
   padding: 26px 0;
-  font: 550 clamp(18px, 1.36vw, 22px)/1.42 var(--body);
-  letter-spacing: -0.027em;
+  font: 550 clamp(17px, 1.33vw, 21px)/1.5 var(--body);
+  letter-spacing: -0.018em;
   transition: color 0.22s;
 }
 .help-question button:is(:hover, [aria-expanded='true']) {
@@ -391,8 +391,8 @@
     margin-bottom: 28px;
   }
   .help-label {
-    font-size: 10px;
-    letter-spacing: 0.085em;
+    font-size: 12px;
+    letter-spacing: 0.045em;
   }
   .help-search {
     padding: 0 8px 0 16px;
@@ -452,7 +452,7 @@
   .help-hero > div > *,
   .help-question,
   .help-empty {
-    animation: help-in 0.48s ease-out backwards;
+    animation: help-in 0.48s var(--slide-ease) backwards;
   }
   .help-hero h1 {
     animation-delay: 0.09s;
