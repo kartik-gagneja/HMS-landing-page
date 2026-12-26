@@ -24,13 +24,21 @@ export function validateEnquiry(values) {
   const phone = field('phone');
   const message = field('message');
 
-  if (!name || name.length > 120) errors.hotelName = 'Enter your hotel or business name (up to 120 characters).';
+  const invalidLine = /[\x00-\x1f\x7f]/;
+  if (values?.contactName !== undefined || values?.rooms !== undefined) {
+    const contactName = field('contactName');
+    if (!contactName || contactName.length > 100 || invalidLine.test(contactName))
+      errors.contactName = 'Enter your name (up to 100 characters).';
+    if (!['1\u201325 rooms', '26\u201375 rooms', '76\u2013150 rooms', '150+ rooms'].includes(values.rooms))
+      errors.rooms = 'Select a room count.';
+  }
+  if (!name || name.length > 120 || invalidLine.test(name)) errors.hotelName = 'Enter your hotel or business name (up to 120 characters).';
   if (!email || email.length > 254 || !validEmail(email))
     errors.email = 'Enter a valid business email address.';
   if (!validPhone(phone))
     errors.phone = 'Enter a valid phone number with 7 to 15 digits.';
   if (!enquiryTypes.includes(values?.type)) errors.type = 'Select an enquiry type.';
-  if (!message || message.length < 10 || message.length > 3000)
+  if (!message || message.length < 10 || message.length > 3000 || message.includes('\0'))
     errors.message = 'Write a message between 10 and 3,000 characters.';
   return errors;
 }

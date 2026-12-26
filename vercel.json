@@ -1,8 +1,9 @@
 {
   "framework": null,
-  "installCommand": "npm ci --prefix frontend",
+  "installCommand": "npm ci && npm ci --prefix frontend",
   "buildCommand": "npm run build --prefix frontend",
   "outputDirectory": "frontend/dist",
+  "crons": [{ "path": "/api/retry-enquiries", "schedule": "0 4 * * *" }],
   "rewrites": [
     { "source": "/:page(platform|features|solutions|faq|contact)", "destination": "/index.html" }
   ],

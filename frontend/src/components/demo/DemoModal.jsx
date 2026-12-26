@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import './DemoModal.css';
 
-import { sendEnquiry } from '../../sendEnquiry';
+import { useEnquirySubmission } from '../../sendEnquiry';
 import { validateEnquiry } from '../../enquiryValidation.mjs';
 
 export default function DemoModal({ closeDemo, form, update }) {
+  const sendEnquiry = useEnquirySubmission();
   const [demoStep, setDemoStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
 
@@ -16,6 +17,9 @@ export default function DemoModal({ closeDemo, form, update }) {
     if (sending) return;
     const values = {
       hotelName: form.property,
+      contactName: form.name,
+      rooms: form.rooms,
+      website: event.currentTarget.elements.website.value,
       phone: form.phone,
       email: form.email,
       type: 'Request a demo',
@@ -24,16 +28,17 @@ export default function DemoModal({ closeDemo, form, update }) {
     const issues = validateEnquiry(values);
     setError('');
     if (demoStep === 1) {
-      if (!form.name.trim()) return setError('Enter your name.');
+      if (issues.contactName) return setError(issues.contactName);
       if (issues.email || issues.phone) return setError(issues.email || issues.phone);
       return setDemoStep(2);
     }
-    if (issues.hotelName) return setError(issues.hotelName);
+    if (issues.hotelName || issues.rooms) return setError(issues.hotelName || issues.rooms);
     setSending(true);
     try {
       const result = await sendEnquiry(values);
+      if (result.error) return setError(result.error);
       if (result.errors) return setError(Object.values(result.errors)[0]);
-      setSubmitted(true);
+      setSubmitted(result.id);
     } catch {
       setError('We could not confirm your request. Please try again.');
     } finally {
@@ -60,6 +65,7 @@ export default function DemoModal({ closeDemo, form, update }) {
               Thanks for your interest in StayMatrix. Our team will reach out to schedule your personalised
               demo.
             </p>
+            <p role="status" style={{ overflowWrap: 'anywhere' }}>Reference: {submitted}</p>
             <button className="button button-dark" onClick={closeDemo}>
               Back to StayMatrix <span>↗</span>
             </button>
@@ -80,6 +86,7 @@ export default function DemoModal({ closeDemo, form, update }) {
               <span className="modal-aside-foot">StayMatrix / Demo Request</span>
             </div>
             <form noValidate className="modal-form" onSubmit={submit}>
+              <input hidden name="website" autoComplete="off" tabIndex={-1} aria-hidden="true" />
               <div className="form-progress">
                 <i className={demoStep >= 1 ? 'done' : ''} />
                 <i className={demoStep >= 2 ? 'done' : ''} />

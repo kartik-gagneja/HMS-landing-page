@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { sendEnquiry } from '../../sendEnquiry';
+import { useEnquirySubmission } from '../../sendEnquiry';
 import { enquiryTypes, validateEnquiry } from '../../enquiryValidation.mjs';
 import ContactIcon from './ContactIcon';
 
@@ -12,6 +12,7 @@ const fields = [
 ];
 
 export default function EnquiryForm({ formRef }) {
+  const sendEnquiry = useEnquirySubmission();
   const initialType =
     new URLSearchParams(location.search).get('type') === 'demo' ? 'Request a demo' : '';
   const [errors, setErrors] = useState({});
@@ -52,6 +53,7 @@ export default function EnquiryForm({ formRef }) {
     setSending(true);
     try {
       const result = await sendEnquiry(values);
+      if (result.error) return setFeedback({ success: false, text: result.error });
       if (result.errors) return showErrors(form, result.errors);
       form.reset();
       setErrors({});
@@ -88,6 +90,7 @@ export default function EnquiryForm({ formRef }) {
     >
       <h2 id="enquiry-heading">Send An Enquiry</h2>
       <p>All fields are required.</p>
+      <input hidden name="website" autoComplete="off" tabIndex={-1} aria-hidden="true" />
       <div className="reach-fields">
         {fields.map(({ name, label, ...attributes }) => {
           const control = {
