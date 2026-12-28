@@ -2,34 +2,18 @@ import { useEffect, useRef, useState } from 'react';
 import { modules } from '../../config/featureLinks';
 import './Header.css';
 
-const paths = [
-  'M3 17h18M5 17a7 7 0 0 1 14 0M12 10V6m-2 0h4M2 20h20',
-  'M3 5h18v16H3zM7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5',
-  'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 7 0 0 1 16 0',
-  'M2 5h20v14H2zM2 10h20M6 15h4',
-  'M3 3v6q4 5 8 0V3M7 3v18M20 21V3q-5 3-5 10h5',
-  'M3 19h18M4 19V7h5v5M4 12h16v7M16 4v5m-2-2h4',
-  'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10',
-  'M12 2l8 4v6q0 6-8 10-8-4-8-10V6z M8 12l3 3 5-6',
-  'M3 3v18h18M8 16v-4m5 4V6m5 10V9',
-];
+import {
+  ArrowRight, BedDouble, CalendarCheck, ChartColumn, ChevronDown, ConciergeBell,
+  CreditCard, Package, ShieldCheck, UserRound, Utensils,
+} from 'lucide-react';
 
-function Glyph({ path }) {
-  return (
-    <svg
-      aria-hidden="true"
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d={path} />
-    </svg>
-  );
+// Icons ka order featureLinks ke modules jaisa rakho, warna galat icon dikhega.
+const icons = [ConciergeBell, CalendarCheck, UserRound, CreditCard, Utensils,
+  BedDouble, Package, ShieldCheck, ChartColumn];
+
+function ModuleIcon({ index }) {
+  const Icon = icons[index];
+  return <Icon size={20} aria-hidden="true" />;
 }
 
 const sections = [
@@ -38,7 +22,7 @@ const sections = [
   ['contact', 'Contact'],
 ];
 
-export default function Header({ active, scrolled, openDemo }) {
+export default function Header({ active, scrolled }) {
   const [mobile, setMobile] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const root = useRef(null);
@@ -56,6 +40,7 @@ export default function Header({ active, scrolled, openDemo }) {
     const outside = (event) => {
       if (!root.current.contains(event.target)) close();
     };
+    // Escape dabane par menu band karke focus uske button par lautao.
     const escape = (event) => {
       if (event.key !== 'Escape') return;
       if (expanded) {
@@ -172,7 +157,7 @@ export default function Header({ active, scrolled, openDemo }) {
                 setExpanded(!expanded);
               }}
             >
-              <Glyph path="M6 9l6 6 6-6" />
+              <ChevronDown aria-hidden="true" />
             </button>
             <div
               id="feature-panel"
@@ -182,7 +167,7 @@ export default function Header({ active, scrolled, openDemo }) {
               <div className="mast-heading">
                 Hotel management
                 <a href="/features" onClick={close}>
-                  All features <Glyph path="M4 12h16m-6-6 6 6-6 6" />
+                  All features <ArrowRight aria-hidden="true" />
                 </a>
               </div>
               <div className="mast-grid">
@@ -194,7 +179,7 @@ export default function Header({ active, scrolled, openDemo }) {
                     style={{ '--delay': index * 26 + 'ms' }}
                   >
                     <span>
-                      <Glyph path={paths[index]} />
+                      <ModuleIcon index={index} />
                     </span>
                     <strong>{title}</strong>
                   </a>
@@ -204,17 +189,6 @@ export default function Header({ active, scrolled, openDemo }) {
           </div>
           {sections.map(sectionLink)}
         </nav>
-        <div className="mast-actions">
-          <button
-            className="mast-demo"
-            onClick={() => {
-              close();
-              openDemo();
-            }}
-          >
-            Get Started <Glyph path="M5 19L19 5 M6 5h13v13" />
-          </button>
-        </div>
       </div>
     </header>
   );

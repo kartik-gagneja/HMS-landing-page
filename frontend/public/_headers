@@ -1,3 +1,4 @@
+# Build ka hash badalne par naya asset URL milta hai, isliye purani file cache mein reh sakti hai.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 /*.webp

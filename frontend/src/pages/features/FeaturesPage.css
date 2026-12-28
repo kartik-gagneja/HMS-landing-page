@@ -103,7 +103,7 @@
   transform: translateY(3px);
 }
 
-/* The chapter index stays below the global header while the story scrolls. */
+/* Scroll karte waqt modules ki list main header ke neeche rehti hai. */
 .guide-index {
   position: sticky;
   top: var(--bar);
@@ -155,7 +155,7 @@
   max-width: 18ch;
   margin-inline: auto;
 }
-.guide-end button {
+.guide-end .demo-link {
   margin-top: 32px;
   padding: 16px 26px;
   font-size: 15px;

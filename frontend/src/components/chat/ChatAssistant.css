@@ -63,7 +63,7 @@
   font-size: 16px;
 }
 
-/* Leave open conversations and keyboard focus undisturbed. */
+/* Chat khuli ho ya keyboard focus andar ho to launcher ko visible rakho. */
 .near-chat ~ .sm-assistant:not(:has(#sm-chat), :focus-within) {
   visibility: hidden;
   opacity: 0;

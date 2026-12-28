@@ -1,3 +1,4 @@
+/* Desktop aur mobile dono mein isi header ke andar navigation dikhta hai. */
 .mast {
   --height: 96px;
   position: fixed;
@@ -26,7 +27,7 @@
   width: min(92%, 1520px);
   height: var(--height);
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 1fr auto;
   align-items: center;
   transition: height 0.3s;
 }
@@ -48,12 +49,6 @@
   outline: 2px solid var(--mint);
   outline-offset: 3px;
 }
-.mast-actions {
-  justify-self: end;
-  display: flex;
-  align-items: center;
-  gap: clamp(14px, 1.7vw, 30px);
-}
 .mast-link {
   display: flex;
   align-items: center;
@@ -66,7 +61,6 @@
 }
 .mast nav,
 .mast-features,
-.mast-demo,
 .mast-chevron,
 .mast-heading,
 .mast-heading a {
@@ -108,33 +102,12 @@
   color: var(--mint);
 }
 .mast-chevron svg,
-.mast-demo svg,
 .mast-heading svg {
   width: 16px;
   transition: transform 0.25s;
 }
 .mast-chevron[aria-expanded='true'] svg {
   transform: rotate(180deg);
-}
-.mast-demo {
-  justify-self: end;
-  gap: 14px;
-  padding: 0 22px;
-  height: 46px;
-  background: var(--mint);
-  color: var(--dark);
-  font: 600 14px var(--body);
-  border-radius: 30px;
-  transition:
-    background 0.2s,
-    box-shadow 0.2s;
-}
-.mast-demo:hover {
-  background: #c7fce4;
-  box-shadow: 0 6px 22px #92ffcb30;
-}
-.mast-demo:hover svg {
-  transform: translate(2px, -2px);
 }
 .mast-toggle {
   display: none;
@@ -260,25 +233,15 @@
     --height: 72px;
   }
   .mast-inner {
-    grid-template-columns: 1fr auto auto;
+    grid-template-columns: 1fr auto;
     gap: 12px;
-  }
-  .mast-actions {
-    grid-column: 2;
-    grid-row: 1;
-  }
-  .mast-demo {
-    height: 40px;
-    padding: 0 14px;
-    font-size: 13px;
-    gap: 8px;
   }
   .mast-toggle {
     display: grid;
     place-items: center;
     align-content: center;
     gap: 4px;
-    grid-column: 3;
+    grid-column: 2;
     grid-row: 1;
     width: 42px;
     height: 42px;
@@ -417,21 +380,12 @@
 :is(#platform, #hms-modules, #faq, #contact) {
   scroll-margin-top: 76px;
 }
-@media (max-width: 380px) {
-  .mast-demo {
-    padding: 0 10px;
-    font-size: 12px;
-  }
-  .mast-demo svg {
-    display: none;
-  }
-}
+
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-group(root) {
     animation-duration: 0.22s;
   }
   .mast .brand,
-  .mast-actions,
   .mast nav > :is(.mast-link, .mast-features) {
     animation: mast-enter 0.34s ease-out backwards;
   }
@@ -447,8 +401,7 @@
   .mast nav > :nth-child(4) {
     animation-delay: 0.16s;
   }
-  .mast nav > :nth-child(5),
-  .mast-actions {
+  .mast nav > :nth-child(5) {
     animation-delay: 0.2s;
   }
   @media (max-width: 1080px) {

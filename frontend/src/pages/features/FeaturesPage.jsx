@@ -1,3 +1,4 @@
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import FeatureTour from './FeatureTour';
 import { modules, previousLinks } from './featureModules';
@@ -47,7 +48,7 @@ function ModuleIndex({ active, onSelect }) {
   );
 }
 
-export default function FeaturesPage({ openDemo }) {
+export default function FeaturesPage() {
   const [destination, setDestination] = useState(readDestination);
   const [active, setActive] = useState('');
 
@@ -57,8 +58,8 @@ export default function FeaturesPage({ openDemo }) {
     return () => window.removeEventListener('popstate', restore);
   }, []);
 
-  // Wait for Inter before positioning shared links. Line wrapping changes the height
-  // of earlier chapters, especially on phones. Never scroll after a newer selection.
+  // Font load hone par text ki lines aur section ki position badal sakti hai.
+  // Agar visitor ne doosra module chun liya hai to pehle wale par scroll mat karo.
   useEffect(() => {
     const target = document.getElementById(destination.id);
     if (!target) return;
@@ -78,6 +79,7 @@ export default function FeaturesPage({ openDemo }) {
   useEffect(() => {
     const chapters = modules.map(({ id }) => document.getElementById(id));
     function followScroll() {
+      // Screen ke upar wale hisse mein jo chapter hai, uska link highlight karo.
       const marker = Math.min(280, window.innerHeight * 0.4);
       const match = chapters.find((section) => {
         const bounds = section.getBoundingClientRect();
@@ -115,13 +117,13 @@ export default function FeaturesPage({ openDemo }) {
           <h1>
             From booking
             <br />
-            <em>to checkout.</em>
+            <em>to checkout</em>
           </h1>
           <p>
-            Explore the screens your team uses to assign rooms, welcome guests and settle the final bill.
+            Explore the screens your team uses to assign rooms, welcome guests and settle the final bill
           </p>
           <button onClick={() => selectModule('front-office')}>
-            Explore the modules <span aria-hidden="true">↓</span>
+            Explore the modules <span aria-hidden="true"><ArrowDown size={18} aria-hidden="true" /></span>
           </button>
         </div>
       </section>
@@ -139,9 +141,9 @@ export default function FeaturesPage({ openDemo }) {
           <h2>
             What would you like to see <em>in action?</em>
           </h2>
-          <button className="button button-mint" onClick={openDemo}>
-            Book a free demo <span>↗</span>
-          </button>
+          <a href="/contact?type=demo#enquiry" className="button button-mint demo-link">
+            Book a Demo <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
         </div>
       </section>
     </main>

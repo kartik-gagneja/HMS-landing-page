@@ -13,11 +13,11 @@ const pages = new Map([
 ]);
 
 const routeKey = (path) => path.replace(/^\/|\/$/g, '');
-// Both public entry URLs share the same component, title and active navigation.
+// Home aur platform URL par ek hi page aur navigation item active rehta hai.
 const requested = routeKey(location.pathname);
 export const route = pages.has(requested) ? requested : 'platform';
 
-// Keep bookmarked links to sections that now have dedicated pages.
+// Purane section links ko unke naye pages par bhejo.
 if (!requested) {
   const redirects = new Map([
     ['#features', '/features'],
@@ -33,7 +33,7 @@ if (!requested) {
 }
 export const page = pages.get(route);
 
-// Warm only the route the visitor is pointing to. Keep native history and links.
+// Visitor jis link par pointer ya focus le jaata hai, usi page ka code pehle load karo.
 function destination(event) {
   const link = event.target.closest('a[href]');
   if (!link) return;

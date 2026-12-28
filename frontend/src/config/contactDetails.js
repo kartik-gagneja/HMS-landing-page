@@ -1,4 +1,4 @@
-// Only publish contact channels explicitly supplied by the business.
+// Jis contact channel ki value business ne nahi di hai, use page par mat dikhao.
 const {
   VITE_CONTACT_EMAIL: email,
   VITE_CONTACT_PHONE: phone,

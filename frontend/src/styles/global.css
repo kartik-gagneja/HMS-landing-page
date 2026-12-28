@@ -183,7 +183,7 @@ samp {
   }
 }
 
-/* Apply case to the presentation only. Preserve API values, names and form input. */
+/* Capitalization sirf dikhne ke liye hai. Form mein bhari hui value nahi badalti. */
 :where(h1, h2, h3, h4, h5, h6, button, label, dt, select, option, summary),
 a:not([href^="mailto:"], [href^="tel:"]),
 .mast-heading,
@@ -218,7 +218,7 @@ input, textarea, p:not([class]), .success-state h2 em {
   }
 }
 
-/* Keep product controls in Inter and give editorial headings a shared scale. */
+/* Buttons aur inputs mein Inter rakho. Headings ke sizes sabhi pages par ek jaise rahenge. */
 main > section[class] h1,
 main > section[class] h2 {
   font-family: var(--editorial);
@@ -269,4 +269,53 @@ main :is(.story-film, .guide-hero, .help-hero) h1 + p {
 @media (max-width: 700px) {
   main > section[class] h1 { font-size: clamp(1.95rem, 8.65vw, 3.5rem); }
   main > section[class] h2 { font-size: clamp(1.8rem, 7.6vw, 2.5rem); }
+}
+
+.lucide {
+  vertical-align: middle;
+  stroke-width: 1.75;
+  flex-shrink: 0;
+}
+
+body .demo-link:is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+  overflow: hidden;
+  transition: transform .32s var(--slide-ease), background .3s, box-shadow .3s;
+}
+.demo-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, #ffffff70, transparent 70%);
+  transform: translateX(-110%);
+}
+.demo-link svg {
+  transition: transform .38s var(--slide-ease);
+}
+@media (prefers-reduced-motion: no-preference) {
+  body .demo-link:is(:hover, :focus-visible) {
+    background: #c8ffe7;
+    color: var(--dark);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px #28bd952e;
+  }
+  .demo-link:is(:hover, :focus-visible)::after {
+    transform: translateX(110%);
+    transition: transform .75s ease;
+  }
+  .demo-link:is(:hover, :focus-visible) svg {
+    transform: translate(2px, -2px) rotate(8deg);
+  }
+  body .demo-link:is(a, button):active {
+    transform: scale(.97);
+  }
+}
+
+/* Text wrap ho tab bhi description mein diye gaye line breaks bachaye rakho. */
+:is(.help-answer, .features-page, .solutions-page, .sm-assistant) :is(p, dd, li) {
+  white-space: pre-line;
 }

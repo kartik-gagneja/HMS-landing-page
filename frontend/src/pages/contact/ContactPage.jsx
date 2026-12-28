@@ -1,4 +1,5 @@
-import { useRef } from 'react';
+// Shortcut aur chat se chuna hua topic isi form mein khulta hai.
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import StoryFilm from '../../components/media/StoryFilm';
 import { email, phone, address, hours, socials } from '../../config/contactDetails';
 import ContactIcon from './ContactIcon';
@@ -20,7 +21,7 @@ function ContactDetails() {
         <nav aria-label="Social media">
           {socials.map(([name, href]) => (
             <a key={name} href={href} target="_blank" rel="noopener noreferrer">
-              {name} ↗
+              {name} <ArrowUpRight size={18} aria-hidden="true" />
             </a>
           ))}
         </nav>
@@ -41,21 +42,12 @@ function ContactDetails() {
 }
 
 const shortcuts = [
-  ['Request a demo', 'Tell us which tasks you would like to see.'],
-  ['Pricing', 'Share your room count and number of properties.'],
-  ['Technical support', 'Tell us which screen you were using and what happened.'],
+  ['Request a demo', 'Tell us which tasks you would like to see'],
+  ['Pricing', 'Share your room count and number of properties'],
+  ['Technical support', 'Tell us which screen you were using and what happened'],
 ];
 
-export default function ContactPage({ reduceMotion }) {
-  const form = useRef(null);
-  function selectTopic(value) {
-    const topic = form.current.elements.namedItem('type');
-    topic.value = value;
-    topic.dispatchEvent(new Event('change', { bubbles: true }));
-    form.current.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth' });
-    form.current.elements.namedItem('hotelName').focus({ preventScroll: true });
-  }
-
+export default function ContactPage({ reduceMotion, enquiry, selectTopic }) {
   return (
     <main className="reach-page">
       <section className="reach-hero story-film">
@@ -65,10 +57,10 @@ export default function ContactPage({ reduceMotion }) {
           <h1>
             Let’s talk about
             <br />
-            <em>your hotel.</em>
+            <em>your hotel</em>
           </h1>
           <p>
-            Ask about pricing, arrange a personal walkthrough or get help with StayMatrix.
+            Ask about pricing, arrange a personal walkthrough or get help with StayMatrix
           </p>
         </div>
       </section>
@@ -83,15 +75,15 @@ export default function ContactPage({ reduceMotion }) {
                 <span className="reach-icon"><ContactIcon name={title} /></span>
                 <strong>{title}</strong>
                 <span className="reach-description">{description}</span>
-                <span className="reach-arrow" aria-hidden="true">&rarr;</span>
+                <span className="reach-arrow" aria-hidden="true"><ArrowRight size={18} /></span>
               </button>
             ))}
           </div>
           <a href="/faq">
-            Browse common questions <span aria-hidden="true">↗</span>
+            Browse common questions <span aria-hidden="true"><ArrowUpRight size={18} aria-hidden="true" /></span>
           </a>
         </div>
-        <EnquiryForm formRef={form} />
+        <EnquiryForm enquiry={enquiry} />
       </section>
       <section className="reach-demo" data-reveal>
         <img
@@ -103,14 +95,14 @@ export default function ContactPage({ reduceMotion }) {
         <div>
           <p className="reach-caption">A guided walkthrough</p>
           <h2>
-            See StayMatrix <em>in action.</em>
+            See StayMatrix <em>in action</em>
           </h2>
           <p>
             Choose a workflow, from a group arrival to the evening handover, and request a demo tailored
-            to your property.
+            to your property
           </p>
-          <button onClick={() => selectTopic('Request a demo')}>
-            Request a Demo <span aria-hidden="true">↗</span>
+          <button className="demo-link" onClick={() => selectTopic('Request a demo')}>
+            Book a Demo <span aria-hidden="true"><ArrowUpRight size={18} aria-hidden="true" /></span>
           </button>
         </div>
       </section>

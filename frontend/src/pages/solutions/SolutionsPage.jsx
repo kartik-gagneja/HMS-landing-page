@@ -1,6 +1,7 @@
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { useState } from 'react';
 import StoryFilm from '../../components/media/StoryFilm';
-import { solutions } from './solutions';
+import { solutions } from './solutionWorkflows';
 import './SolutionsPage.css';
 
 function Workflow({ item }) {
@@ -19,7 +20,7 @@ function Workflow({ item }) {
       <div aria-live="polite">
         <p key={step}>{item.steps[step][1]}</p>
       </div>
-      <a href={'/features?module=' + item.module}>Explore the features ↗</a>
+      <a href={'/features?module=' + item.module}>Explore the features <ArrowUpRight size={18} aria-hidden="true" /></a>
     </div>
   );
 }
@@ -28,7 +29,7 @@ function Explorer() {
   const [selected, select] = useState(0);
   const item = solutions[selected];
   const photo = '/interiors/' + item.photo;
-  // Keep keyboard focus on the active tab while the comparison changes.
+  // Keyboard se tab badalte waqt focus bhi naye tab par le jao.
   function navigate(event) {
     const tabs = event.currentTarget.children;
     const next = {
@@ -89,7 +90,7 @@ function Explorer() {
             </div>
           </dl>
         </div>
-        {/* Switching departments always starts the new walkthrough at step one. */}
+        {/* Department badalte hi naya walkthrough pehle step se shuru hota hai. */}
         <div data-reveal>
           <Workflow key={item.id} item={item} />
         </div>
@@ -98,21 +99,21 @@ function Explorer() {
   );
 }
 
-export default function SolutionsPage({ openDemo, reduceMotion }) {
+export default function SolutionsPage({ reduceMotion }) {
   return (
     <main className="solutions-page">
       <section className="story-film sm-intro">
         <StoryFilm source="/films/suite" priority reduceMotion={reduceMotion} />
         <div className="sm-label">StayMatrix solutions</div>
         <h1>
-          An early arrival.
+          An early arrival
           <br />
           <em>Is the room ready?</em>
         </h1>
         <p>
-          See how your teams handle eight everyday situations, from an early check-in to the evening handover.
+          See how your teams handle eight everyday situations, from an early check-in to the evening handover
         </p>
-        <a href="#solutions-explorer">Explore solutions ↓</a>
+        <a href="#solutions-explorer">Explore solutions <ArrowDown size={18} aria-hidden="true" /></a>
       </section>
       <Explorer />
       <section className="story-film sm-end">
@@ -121,11 +122,10 @@ export default function SolutionsPage({ openDemo, reduceMotion }) {
           <h2>
             Bring your team’s
             <br />
-            <em>toughest shift.</em>
+            <em>toughest shift</em>
           </h2>
-          <p>Tell us where delays happen. We’ll walk through that scenario with you in StayMatrix.</p>
-          <a href="/contact?type=demo#enquiry">Request a Demo</a>
-          <button onClick={openDemo}>Get Started ↗</button>
+          <p>Tell us where delays happen and we’ll walk through that scenario with you in StayMatrix</p>
+          <a className="demo-link" href="/contact?type=demo#enquiry">Book a Demo <ArrowUpRight size={18} aria-hidden="true" /></a>
         </div>
       </section>
     </main>

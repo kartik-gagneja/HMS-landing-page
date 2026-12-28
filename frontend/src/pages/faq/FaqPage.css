@@ -181,7 +181,8 @@
   color: #09704b;
 }
 .help-plus {
-  position: relative;
+  display: grid;
+  place-items: center;
   flex: 0 0 36px;
   height: 36px;
   border-radius: 50%;
@@ -191,19 +192,8 @@
     color 0.25s,
     border-color 0.25s;
 }
-.help-plus::before,
-.help-plus::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: 14px;
-  height: 2px;
-  background: currentColor;
-  transition: transform 0.3s;
-}
-.help-plus::after {
-  transform: rotate(90deg);
+.help-plus svg {
+  transition: transform .35s var(--slide-ease);
 }
 .help-question button:hover .help-plus {
   background: #e3f5ea;
@@ -213,10 +203,10 @@
   color: white;
   border-color: var(--green);
 }
-.help-question [aria-expanded='true'] .help-plus::after {
-  transform: rotate(180deg);
+.help-question [aria-expanded='true'] .help-plus svg {
+  transform: rotate(45deg);
 }
-/* The grid track expands to the answer’s natural height, including wrapped mobile text. */
+/* Mobile par jawab kai lines mein aa sakta hai, isliye grid ki height text ke saath badhti hai. */
 .help-answer {
   display: grid;
   grid-template-rows: 0fr;
@@ -305,8 +295,7 @@
 .help-contact span {
   transition: transform 0.24s;
 }
-.help-support a:hover span,
-.help-contact button:hover span {
+.help-support a:hover span {
   transform: translate(3px, -3px);
 }
 .help-contact {
@@ -322,7 +311,7 @@
   flex-wrap: wrap;
   margin-top: 36px;
 }
-.help-contact :is(a, button) {
+.help-contact a {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -338,18 +327,11 @@
 .help-contact a {
   border: 1px solid #ffffff99;
 }
-.help-contact button {
-  background: var(--mint);
-  color: var(--deep);
-}
 .help-contact a:hover {
   background: #ffffff17;
 }
-.help-contact button:hover {
-  background: #c6f9df;
-  transform: translateY(-2px);
-}
 
+/* Chhoti screen par topics ke liye alag sidebar ki jagah kam padti hai. */
 @media (max-width: 950px) {
   .help-library {
     grid-template-columns: 100%;
@@ -442,7 +424,7 @@
   .help-support > div:last-child {
     padding: 48px var(--edge);
   }
-  .help-contact :is(a, button) {
+  .help-contact a {
     padding-inline: 18px;
     font-size: 14px;
     gap: 8px;

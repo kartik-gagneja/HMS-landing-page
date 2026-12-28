@@ -1,7 +1,9 @@
+import { X, Maximize2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import './FeatureTour.css';
 
 function Screenshot({ screen }) {
+  // Har preview ka apna dialog hai, isliye doosre module ki image nahi khulegi.
   const dialog = useRef(null);
   const [zoomed, setZoomed] = useState(false);
   const alt = screen.title + ' in StayMatrix';
@@ -17,17 +19,7 @@ function Screenshot({ screen }) {
         <img key={screen.image} src={screen.image} alt={alt} loading="lazy" decoding="async" />
         <span>
           Full screen{' '}
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            aria-hidden="true"
-          >
-            <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" />
-          </svg>
+          <Maximize2 size={18} aria-hidden="true" />
         </span>
       </button>
       <dialog ref={dialog} className="guide-dialog" aria-label={alt} onClose={() => setZoomed(false)}>
@@ -35,7 +27,7 @@ function Screenshot({ screen }) {
           <strong>{screen.title}</strong>
           <button onClick={() => setZoomed(!zoomed)}>{zoomed ? 'Fit' : 'Zoom in'}</button>
           <button aria-label="Close preview" onClick={() => dialog.current.close()}>
-            ×
+            <X size={19} aria-hidden="true" />
           </button>
         </div>
         <div className={zoomed ? 'guide-zoom expanded' : 'guide-zoom'} tabIndex={0}>
@@ -61,7 +53,7 @@ export default function FeatureTour({ module, number, requestedScreen }) {
       );
   }, [requestedScreen, screens]);
 
-  // Keep tab focus local to the current chapter, including when ids repeat across modules.
+  // Do modules mein ek hi screen ho sakti hai. Arrow keys se focus isi module ke tabs mein rakho.
   function navigateTabs(event) {
     const count = screens.length;
     const next = {

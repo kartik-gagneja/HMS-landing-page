@@ -1,20 +1,19 @@
-import Assistant from './components/Assistant';
+import ChatAssistant from './components/chat/ChatAssistant';
 import { Suspense, useEffect, useState } from 'react';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
-import DemoModal from './components/demo/DemoModal';
 import { page, route } from './routes';
 
 const Page = page.component;
 
-// Only hide the closed launcher when it would overlap a form or an FAQ toggle.
+// Chat button kisi heading ya control ko dhak raha ho to use temporarily chhupa do.
 function useLauncherClearance() {
   useEffect(() => {
     const page = document.querySelector('main');
-    const controls = page?.querySelectorAll('#enquiry, .help-question button');
-    if (!controls?.length) return;
+    if (!page) return;
 
     let observer;
+    // Resize ke baad chat button ka naya area calculate karo.
     function observeCorner() {
       observer?.disconnect();
       const overlapping = new Set();
@@ -27,11 +26,11 @@ function useLauncherClearance() {
         }
         page.classList.toggle('near-chat', overlapping.size > 0);
       }, { rootMargin: '-' + top + 'px 0px 0px -' + left + 'px' });
-      page.querySelectorAll('#enquiry, .help-question button').forEach(el => observer.observe(el));
+      page.querySelectorAll('#enquiry, h2, button, a[href], select').forEach(el => observer.observe(el));
     }
 
     observeCorner();
-    // FAQ filters replace the current set of questions without changing routes.
+    // FAQ filter badalne par purane buttons hat jaate hain, isliye naye buttons ko observe karo.
     const updates = new MutationObserver(observeCorner);
     const library = page.querySelector('.help-library');
     if (library) updates.observe(library, { childList: true, subtree: true });
@@ -45,6 +44,7 @@ function useLauncherClearance() {
   }, []);
 }
 
+// Lazy page render hone ke baad hi uske sections aur hash link milte hain.
 function PageEffects() {
   useLauncherClearance();
   useEffect(() => {
@@ -73,25 +73,19 @@ function PageEffects() {
 }
 
 export default function App() {
+  const [enquiry, setEnquiry] = useState(null);
   const [scrolled, setScrolled] = useState(window.scrollY > 24);
-  const [demoOpen, setDemoOpen] = useState(false);
-  // Retain draft values when the preview closes, but reset its step on reopen.
-  const [form, setForm] = useState({
-    name: '',
-    email: '',
-    property: '',
-    rooms: '1–25 rooms',
-    phone: '',
-  });
   const [reduceMotion, setReduceMotion] = useState(
     () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
 
+  function selectTopic(type, message = '') {
+    setEnquiry({ type, message, behavior: reduceMotion ? 'instant' : 'smooth' });
+  }
+
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const sync = () => {
-      setReduceMotion(preference.matches);
-    };
+    const sync = () => setReduceMotion(preference.matches);
     preference.addEventListener('change', sync);
     return () => preference.removeEventListener('change', sync);
   }, []);
@@ -103,25 +97,21 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const openDemo = () => setDemoOpen(true);
-  const update = (key) => (event) => setForm({ ...form, [key]: event.target.value });
-
   return (
     <>
-      <Header active={route} scrolled={scrolled} openDemo={openDemo} />
+      <Header active={route} scrolled={scrolled} />
       <Suspense
         fallback={
           <div className="route-loading" role="status">
-            Loading {page.title}...
+            Loading {page.title}…
           </div>
         }
       >
         <PageEffects />
-        <Page openDemo={openDemo} reduceMotion={reduceMotion} />
+        <Page reduceMotion={reduceMotion} enquiry={enquiry} selectTopic={selectTopic} />
         <Footer />
       </Suspense>
-      {!demoOpen && <Assistant openDemo={openDemo} />}
-      {demoOpen && <DemoModal closeDemo={() => setDemoOpen(false)} form={form} update={update} />}
+      <ChatAssistant selectTopic={route === 'contact' ? selectTopic : undefined} />
     </>
   );
 }

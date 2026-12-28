@@ -1,12 +1,12 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import './StoryFilm.css';
 
-// A poster can paint immediately. Attach a stream only for a visible, active film.
+// Pehle poster dikhao. Video tabhi load karo jab woh screen par dikh raha ho.
 export default function StoryFilm({ source, className, reduceMotion, priority = false }) {
   const video = useRef(null);
-  // Keep the same encode through rotation to avoid restarting an active loop.
-  const portrait = useRef(matchMedia('(max-width: 640px) and (orientation: portrait)').matches);
-  const base = source + (portrait.current ? '-mobile' : '');
+  // Phone rotate hone par video dobara shuru na ho, isliye pehla source hi rakho.
+  const [portrait] = useState(() => matchMedia('(max-width: 640px) and (orientation: portrait)').matches);
+  const base = source + (portrait ? '-mobile' : '');
   const poster = base + '.webp';
 
   useEffect(() => {

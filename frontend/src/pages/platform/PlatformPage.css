@@ -182,46 +182,82 @@
   margin: 22px 0 36px;
 }
 .day-step {
-  border-top: 1px solid #becfc5;
+  --rail: 44px;
+  --gap: clamp(12px, 1.3vw, 22px);
+  position: relative;
 }
-.day-step:last-child {
-  border-bottom: 1px solid #becfc5;
+.day-step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--rail) / 2);
+  top: 38px;
+  bottom: -38px;
+  width: 1px;
+  background: #b4d5cb;
 }
 .day-step button {
+  position: relative;
   width: 100%;
-  padding: 22px 0;
   display: grid;
-  grid-template-columns: 64px 1fr auto;
-  text-align: left;
+  grid-template-columns: var(--rail) 1fr auto;
   align-items: center;
-  gap: 10px;
-  font: 600 clamp(17px, 1.35vw, 22px)/1.35 var(--body);
+  gap: var(--gap);
+  padding: 17px 0;
+  text-align: left;
+  font: 600 clamp(16px, 1.35vw, 21px)/1.35 var(--body);
   letter-spacing: -0.025em;
-  transition: color 0.2s;
+  transition: color .25s;
 }
 .day-step time {
-  font: 600 14px var(--body);
+  display: block;
+  margin-bottom: 4px;
+  color: #226d61;
+  font: 650 12px/1.3 var(--body);
   font-variant-numeric: tabular-nums;
-  color: var(--fern);
+  letter-spacing: .08em;
 }
-.day-step span {
+.day-icon {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
-  line-height: 1;
-  transition: transform 0.28s;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #e1efe9;
+  color: #126759;
+  transition: color .3s, background .3s, box-shadow .3s;
 }
-.day-step button:is(:hover, [aria-expanded='true']) {
-  color: var(--fern);
+.day-step button:is(:hover, [aria-expanded=true]) {
+  color: #09594e;
 }
-.day-step [aria-expanded='true'] span {
-  transform: rotate(90deg);
+.day-step [aria-expanded=true] .day-icon {
+  background: #09594e;
+  color: var(--mint);
+  box-shadow: 0 0 0 5px #d6eee5;
 }
-.day-step p {
-  padding: 0 18px 24px 74px;
-  color: #415e51;
-  font-size: 16px;
+.day-chevron {
+  color: #26665b;
+  transition: transform .4s var(--slide-ease);
+}
+.day-step [aria-expanded=true] .day-chevron {
+  transform: rotate(180deg);
+}
+.day-detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows .42s ease, opacity .3s;
+}
+.day-detail[aria-hidden=false] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.day-detail > div {
+  overflow: hidden;
+}
+.day-detail p {
+  margin: 0;
+  padding: 0 12px 22px calc(var(--rail) + var(--gap));
+  color: var(--muted);
+  font: 400 15px/1.7 var(--body);
 }
 .day-photo {
   position: relative;
@@ -259,11 +295,11 @@
   font-weight: 550;
 }
 .story-link span,
-.story-finale button span {
+.story-finale .demo-link span {
   transition: transform 0.25s;
 }
 .story-link:hover span,
-.story-finale button:hover span {
+.story-finale .demo-link:hover span {
   transform: translate(3px, -3px);
 }
 .story-interior {
@@ -354,12 +390,12 @@
 .story-finale::after {
   background: linear-gradient(90deg, #021e19f2, #061f1aab 55%, #07171455);
 }
-.story-finale button {
+.story-finale .demo-link {
   font-size: 15px;
   padding: 18px 26px;
   margin-top: 32px;
 }
-.story-finale button span {
+.story-finale .demo-link span {
   font-size: 20px;
 }
 
@@ -417,13 +453,7 @@
     margin-top: 32px;
     height: 95vw;
   }
-  .day-step button {
-    grid-template-columns: 48px 1fr auto;
-  }
-  .day-step p {
-    padding-left: 0;
-    font-size: 15px;
-  }
+  .day-step { --rail: 36px; }
   .day-photo {
     height: 75vw;
   }
@@ -454,7 +484,6 @@
   .story-hero .story-label,
   .story-hero h1 span,
   .story-hero h1 + p,
-  .day-step p,
   .platform-page .is-visible > :nth-child(2),
   .platform-page .is-visible .purpose-columns > div {
     animation: story-rise 0.68s var(--slide-ease) backwards;
@@ -470,7 +499,7 @@
   .platform-page .is-visible .purpose-columns > div:last-child {
     animation-delay: 0.32s;
   }
-  /* The image moves inside a clipped frame. Unsupported browsers keep a still composition. */
+  /* Photo frame ke andar hi move karti hai. Animation support na ho to photo sthir rahegi. */
   @supports (animation-timeline: view()) {
     .story-panorama img,
     .story-finale img {
@@ -516,25 +545,5 @@
 @media (prefers-reduced-motion: no-preference) {
   .story-demo {
     animation: story-rise 0.65s var(--slide-ease) 0.4s backwards;
-  }
-  .story-demo::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    box-shadow: 0 0 0 5px #a8efd155;
-    pointer-events: none;
-    animation: demo-glow 3s ease-out 1s infinite;
-  }
-  @keyframes demo-glow {
-    from {
-      opacity: 1;
-      transform: scale(1);
-    }
-    65%,
-    100% {
-      opacity: 0;
-      transform: scale(1.08, 1.2);
-    }
   }
 }

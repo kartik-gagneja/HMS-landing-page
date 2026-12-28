@@ -1,3 +1,4 @@
+/* In styles ko Solutions page tak rakho taaki baaki pages ke layouts na badlein. */
 ﻿.solutions-page {
   --gutter: max(6vw, (100vw - 1380px)/2);
   display: block;
@@ -70,8 +71,7 @@
   font-weight: 600;
   text-decoration: none;
 }
-.solutions-page .story-film a,
-.sm-end div button {
+.solutions-page .story-film a {
   display: inline-block;
   padding: 17px 26px;
   border-radius: 40px;
@@ -79,14 +79,7 @@
   color: #10211e;
   font-size: 15px;
 }
-.sm-end div button {
-  background: transparent;
-  color: white;
-  border: 1px solid #ffffff99;
-  margin: 10px 0 0 12px;
-}
-.solutions-page .story-film a:hover,
-.sm-end div button:hover {
+.solutions-page .story-film a:hover {
   transform: translateY(-3px);
   background: white;
   color: #10211e;
@@ -297,10 +290,6 @@
 @media (max-width: 540px) {
   .solutions-page .sm-intro {
     padding-top: 155px;
-  }
-  .sm-end div button {
-    margin-left: 0;
-    display: block;
   }
   .sm-tabs button {
     padding: 12px 5px;

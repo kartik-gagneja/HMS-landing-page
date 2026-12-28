@@ -55,7 +55,7 @@ main.reach-page .reach-hero h1 {
   font-size: clamp(38px, 5vw, 78px);
 }
 
-/* Both halves share one frame and a common top baseline. */
+/* Contact details aur form ka pehla section ek hi height se shuru hota hai. */
 .reach-body {
   --panel-pad: clamp(30px, 3.3vw, 54px);
   position: relative;

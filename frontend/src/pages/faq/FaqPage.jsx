@@ -1,8 +1,9 @@
+import { Plus, ArrowUpRight, X, Search } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { topics } from './faqContent';
 import './FaqPage.css';
 
-// Match common variants such as “check-in”, “check in” and “checkin”.
+// Search mein check-in, check in aur checkin ko ek hi shabd maano.
 const normalize = (text) =>
   text
     .toLowerCase()
@@ -50,7 +51,7 @@ function TopicTabs({ labels, selected, onSelect }) {
           onClick={() => onSelect(index)}
         >
           {title}
-          <span aria-hidden="true">↗</span>
+          <span aria-hidden="true"><ArrowUpRight size={18} aria-hidden="true" /></span>
         </button>
       ))}
     </div>
@@ -63,7 +64,7 @@ function Question({ item, index, expanded, onToggle }) {
       <h3>
         <button aria-expanded={expanded} aria-controls={`answer-${index}`} onClick={onToggle}>
           {item.question}
-          <span className="help-plus" aria-hidden="true" />
+          <span className="help-plus" aria-hidden="true"><Plus size={17} /></span>
         </button>
       </h3>
       <div className="help-answer" id={`answer-${index}`} aria-hidden={!expanded}>
@@ -75,7 +76,7 @@ function Question({ item, index, expanded, onToggle }) {
   );
 }
 
-export default function FaqPage({ openDemo }) {
+export default function FaqPage() {
   const search = useRef(null);
   const [query, setQuery] = useState('');
   const [topic, setTopic] = useState(0);
@@ -96,7 +97,7 @@ export default function FaqPage({ openDemo }) {
     setOpenQuestion(null);
   }
 
-  // A new search covers every category, even if the visitor was browsing a single topic.
+  // Nayi search sabhi topics mein hoti hai, chahe pehle koi ek topic khula tha.
   function updateSearch(value) {
     setQuery(value);
     selectTopic(value.trim() ? allTopics : 0);
@@ -123,18 +124,7 @@ export default function FaqPage({ openDemo }) {
             How can we <em>help you?</em>
           </h1>
           <div role="search" className="help-search">
-            <svg
-              width="23"
-              height="23"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              fill="none"
-              aria-hidden="true"
-            >
-              <circle cx="10.5" cy="10.5" r="7.5" />
-              <path d="m16 16 5 5" />
-            </svg>
+            <Search size={18} aria-hidden="true" />
             <input
               type="search"
               ref={search}
@@ -149,7 +139,7 @@ export default function FaqPage({ openDemo }) {
             />
             {query && (
               <button onClick={clearSearch} aria-label="Clear search">
-                ×
+                <X size={19} aria-hidden="true" />
               </button>
             )}
           </div>
@@ -181,9 +171,9 @@ export default function FaqPage({ openDemo }) {
             {!results.length && (
               <div className="help-empty">
                 <h3>No matching questions</h3>
-                <p>Try a shorter phrase like “room” or “payment”, or browse another topic.</p>
+                <p>Try a shorter phrase like “room” or “payment”, or browse another topic</p>
                 {topic !== allTopics && (
-                  <button onClick={() => selectTopic(allTopics)}>Search all topics</button>
+                  <button className="demo-link" onClick={() => selectTopic(allTopics)}>Search all topics</button>
                 )}
                 <button onClick={clearSearch}>Clear search</button>
               </div>
@@ -207,24 +197,21 @@ export default function FaqPage({ openDemo }) {
             Still have <em>questions?</em>
           </h2>
           <p>
-            See how a booking moves from reception to housekeeping and billing. Explore the screens your
-            team would use, or bring a specific scenario to a demo.
+            See how a booking moves from reception to housekeeping and billing<br />Explore the screens your
+            team would use, or bring a specific scenario to a demo
           </p>
           <a href="/features">
-            Explore the features <span aria-hidden="true">↗</span>
+            Explore the features <span aria-hidden="true"><ArrowUpRight size={18} aria-hidden="true" /></span>
           </a>
         </div>
       </section>
       <section className="help-contact">
         <div data-reveal>
           <h2>
-            Let’s talk about <em>your hotel.</em>
+            Let’s talk about <em>your hotel</em>
           </h2>
           <div>
             <a href="/contact">Contact Us</a>
-            <button onClick={openDemo}>
-              Get Started <span aria-hidden="true">↗</span>
-            </button>
           </div>
         </div>
       </section>

@@ -1,4 +1,4 @@
-// Shared navigation stays independent of the screenshot tours.
+// Header aur footer ko sirf links chahiye, isliye screenshot ka data alag rakha hai.
 export const modules = [
   { id: 'front-office', label: 'Front Office', title: 'Front Office Management' },
   { id: 'reservations', label: 'Reservations', title: 'Reservations & Online Booking' },

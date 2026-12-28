@@ -186,7 +186,7 @@ body:has(.guide-dialog[open]) {
   max-height: none;
 }
 
-/* Wide panoramas, compact portraits and alternating workspaces follow the subject of each chapter. */
+/* Har module ki photo ke hisaab se frame ki chaudai aur position badalti hai. */
 .chapter-front-office .guide-shot img {
   height: clamp(390px, 36vw, 600px);
 }
