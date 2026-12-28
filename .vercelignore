@@ -5,5 +5,3 @@ performance/
 frontend/.env*
 frontend/node_modules/
 frontend/dist/
-backend/data/
-*.sqlite*

@@ -1,18 +1,10 @@
 import { defineConfig } from 'vite';
-import { enquiryHandler } from '../backend/enquiries.mjs';
-
-// Use the same POST handler during development, preview and standalone hosting.
-function attachEnquiries(server) {
-  server.middlewares.use('/api/enquiries', enquiryHandler());
-}
 
 export default defineConfig({
   plugins: [{
-    name: 'staymatrix-enquiries',
-    configureServer: attachEnquiries,
+    name: 'preview-cache',
     configurePreviewServer(server) {
-      attachEnquiries(server);
-      // Only content-hashed bundles can safely keep a year-long immutable lifetime.
+      // Build badalne par hash wala filename badal jaata hai, isliye in files ko ek saal tak cache kar sakte hain.
       server.middlewares.use((req, res, next) => {
         const path = req.url.split('?')[0];
         if (path.startsWith('/assets/')) {
