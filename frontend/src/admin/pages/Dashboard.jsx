@@ -134,7 +134,7 @@ export default function Dashboard() {
 
   function handleLogout() {
     localStorage.removeItem('staymatrix_admin_token');
-    localStorage.removeItem('staymatrix_admin_email');
+    localStorage.removeItem('staymatrix_admin_email');;
     navigate('/admin/login', { replace: true });
   }
 

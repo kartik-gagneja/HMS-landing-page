@@ -175,6 +175,7 @@ export default function Enquiries() {
 
   function handleSearchSubmit(event) {
     event.preventDefault();
+      setPage(1);
     setSearch(searchInput.trim());
   }
 
