@@ -21,9 +21,15 @@ export default function EnquiryForm({ enquiry }) {
   useEffect(() => {
     try {
       // Seedhe demo link se aaye hain to purane draft ka topic use mat karo.
+<<<<<<< HEAD
       const draft = localStorage.getItem('staymatrix-question');
       if (!draft) return;
       localStorage.removeItem('staymatrix-question');
+=======
+      const draft = sessionStorage.getItem('staymatrix-question');
+      if (!draft) return;
+      sessionStorage.removeItem('staymatrix-question');
+>>>>>>> origin/main
       const [type, message] = JSON.parse(draft);
       if (!initialType && enquiryTypes.includes(type)) {
         setTopic(type);

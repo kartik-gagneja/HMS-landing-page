@@ -37,7 +37,11 @@ export default function ChatAssistant({ selectTopic }) {
     if (selectTopic) return selectTopic(topic[0], message);
     // Sawaal URL aur server logs mein na aaye, isliye use isi tab mein rakho.
     try {
+<<<<<<< HEAD
       localStorage.setItem('staymatrix-question', JSON.stringify([topic[0], message]));
+=======
+      sessionStorage.setItem('staymatrix-question', JSON.stringify([topic[0], message]));
+>>>>>>> origin/main
     } catch {
       // Storage band ho tab bhi visitor contact page khol sakta hai.
     }

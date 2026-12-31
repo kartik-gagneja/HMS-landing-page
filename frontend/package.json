@@ -14,7 +14,10 @@
     "lucide-react": "^1.96.0",
     "react": "latest",
     "react-dom": "latest",
+<<<<<<< HEAD
     "react-router-dom": "^7.18.8",
+=======
+>>>>>>> origin/main
     "vite": "latest"
   }
 }
