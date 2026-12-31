@@ -1,0 +1,409 @@
+.reach-page {
+  --edge: max(6vw, (100vw - 1340px) / 2);
+  --green: #10563e;
+  --deep: #0c2b23;
+  display: block;
+  overflow: clip;
+  background: #f7f6f0;
+  color: var(--deep);
+  line-height: 1.65;
+}
+.reach-page :where(h1, h2, p) {
+  margin: 0;
+}
+.reach-page :focus-visible {
+  outline: 3px solid #40ac80;
+  outline-offset: 4px;
+}
+.reach-caption {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--green);
+  font: 600 14px/1.5 var(--body);
+  letter-spacing: 0.075em;
+  text-transform: capitalize;
+}
+.reach-caption::before {
+  content: '';
+  width: 38px;
+  height: 1px;
+  background: currentColor;
+}
+.reach-hero {
+  --gutter: var(--edge);
+  min-height: clamp(400px, 52svh, 590px);
+  padding: clamp(124px, 9vw, 164px) var(--edge) clamp(108px, 9vw, 144px);
+  display: grid;
+  align-items: center;
+}
+.reach-hero::after {
+  content: '';
+  z-index: -1;
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #041e18ed, #03201a99 48%, #05161021),
+    linear-gradient(#081a1890, transparent 45%, #031c1888);
+}
+.reach-hero .reach-caption,
+.reach-demo .reach-caption {
+  color: var(--mint);
+}
+main.reach-page .reach-hero h1 {
+  margin: 16px 0 18px;
+  font-size: clamp(38px, 5vw, 78px);
+}
+
+/* Contact details aur form ka pehla section ek hi height se shuru hota hai. */
+.reach-body {
+  --panel-pad: clamp(30px, 3.3vw, 54px);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+  margin: -64px var(--edge) clamp(60px, 6vw, 96px);
+  background: #fffefa;
+  border-radius: 24px;
+  box-shadow: 0 18px 56px #10332816, 0 1px 3px #10332814;
+}
+.reach-body > * {
+  min-width: 0;
+  padding: var(--panel-pad);
+}
+.reach-intro {
+  background: radial-gradient(ellipse at top left, #205b46, transparent 73%), #0b3028;
+  color: #fffaf0;
+  border-radius: 24px 0 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.reach-intro .reach-caption,
+.reach-intro h2 em {
+  color: #d0f4dd;
+}
+.reach-page h2 {
+  font-size: clamp(34px, 3.2vw, 52px);
+}
+.reach-intro h2,
+.reach-demo h2 {
+  margin-block: 16px 22px;
+}
+.reach-demo h2 + p {
+  font-size: clamp(16px, 1.22vw, 20px);
+}
+.reach-intro > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 28px;
+  margin-top: auto;
+  color: var(--mint);
+  font-weight: 600;
+  font-size: 14px;
+}
+.reach-details:not(:empty) {
+  display: grid;
+  width: 100%;
+  gap: 10px;
+  margin: 0 0 22px;
+  overflow-wrap: anywhere;
+}
+.reach-details strong {
+  display: block;
+}
+.reach-details a:hover {
+  text-decoration: underline;
+}
+.reach-details nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.reach-details address {
+  font-style: normal;
+}
+.reach-details iframe {
+  width: 100%;
+  height: 280px;
+  border-radius: 15px;
+  border: none;
+}
+.reach-topics {
+  width: 100%;
+}
+.reach-topics button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 5px 16px;
+  padding: clamp(18px, 1.65vw, 26px) 0;
+  text-align: left;
+  border-bottom: 1px solid #ffffff30;
+}
+.reach-icon {
+  display: grid;
+  place-items: center;
+  grid-row: 1 / 3;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #bcebd359;
+  border-radius: 50%;
+  color: #c3f2d9;
+  transition: color 200ms, background-color 200ms;
+}
+.reach-topics strong {
+  font-size: 17px;
+  font-weight: 600;
+}
+.reach-description {
+  grid-column: 2;
+  text-transform: none;
+  font: 400 14px/1.6 var(--body);
+  color: #d1e4db;
+}
+.reach-arrow {
+  grid-area: 1 / 3 / 3 / 4;
+  align-self: center;
+  color: var(--mint);
+  font-size: 21px;
+  transition: transform 240ms var(--slide-ease);
+}
+.reach-topics button:is(:hover, :focus-visible) .reach-icon {
+  color: var(--deep);
+  background: var(--mint);
+}
+.reach-topics button:is(:hover, :focus-visible) .reach-arrow {
+  transform: translateX(4px);
+}
+.reach-form {
+  align-self: center;
+  scroll-margin-top: 94px;
+}
+main.reach-page .reach-form h2 {
+  color: var(--deep);
+  font-size: clamp(28px, 2.6vw, 40px);
+}
+.reach-form h2 + p {
+  margin: 8px 0 28px;
+  color: #51655d;
+  font-size: 14px;
+}
+.reach-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px clamp(16px, 1.6vw, 26px);
+}
+.reach-field {
+  position: relative;
+  min-width: 0;
+}
+.reach-field > svg {
+  position: absolute;
+  top: 44px;
+  left: 15px;
+  color: #526d62;
+  pointer-events: none;
+  transition: color 180ms;
+}
+.reach-field:focus-within > svg { color: var(--green); }
+.reach-field:last-child {
+  grid-column: 1 / -1;
+}
+.reach-fields label {
+  display: block;
+  margin-bottom: 8px;
+  font: 600 14px/1.45 var(--body);
+}
+.reach-fields :is(input, textarea, select) {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  scroll-margin-block: 106px;
+  padding: 13px 14px;
+  border: 1px solid #81968c;
+  background: white;
+  border-radius: 10px;
+  color: var(--deep);
+  font: 400 16px/1.5 var(--body);
+  transition: border-color 180ms, box-shadow 180ms;
+}
+.reach-fields :is(input, select) {
+  padding-left: 44px;
+}
+.reach-fields select {
+  cursor: pointer;
+  appearance: none;
+  padding-right: 30px;
+  background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23305045' stroke-width='1.6'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center;
+}
+.reach-fields :is(input, textarea, select):hover { border-color: #497360; }
+.reach-fields textarea { resize: vertical; min-height: 122px; }
+.reach-fields ::placeholder,
+.reach-fields select:invalid { color: #617169; }
+.reach-fields :is(input, textarea, select):focus {
+  outline: 2px solid transparent;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px #12654820;
+}
+.reach-fields .reach-field [aria-invalid='true'] { border-color: #ab372c; background-color: #fff9f7; }
+.reach-fields small {
+  display: block;
+  margin-top: 6px;
+  color: #992e24;
+  line-height: 1.5;
+}
+.reach-note {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: #51655d;
+}
+.reach-note svg { flex: none; width: 16px; }
+.reach-form > button,
+.reach-demo button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 26px;
+  margin-top: 26px;
+  gap: 20px;
+  font: 600 15px var(--body);
+  border-radius: 36px;
+  background: var(--green);
+  color: white;
+  transition:
+    transform 0.22s,
+    box-shadow 0.22s;
+}
+.reach-form > button {
+  width: 100%;
+  min-height: 54px;
+  margin-top: 22px;
+  border-radius: 12px;
+}
+.reach-form > button:disabled {
+  opacity: 0.68;
+  cursor: wait;
+}
+.reach-form > button:enabled:hover,
+.reach-demo button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px #0d563735;
+}
+.reach-page :is(.reach-form > button, .reach-demo button, .reach-intro > a) span {
+  transition: transform 0.22s;
+}
+.reach-page :is(.reach-form > button, .reach-demo button, .reach-intro > a):hover span {
+  transform: translate(3px, -3px);
+}
+.reach-form .reach-feedback {
+  margin-top: 22px;
+  padding: 15px;
+  border-radius: 10px;
+  color: #103e31;
+  background: #e3f6ec;
+  overflow-wrap: anywhere;
+}
+.reach-feedback[role='alert'] {
+  color: #8c291c;
+  background: #fff0ed;
+}
+.reach-demo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--deep);
+  color: white;
+}
+.reach-demo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  min-height: 400px;
+}
+.reach-demo > div {
+  align-self: center;
+  padding: clamp(55px, 6vw, 110px) var(--edge) clamp(55px, 6vw, 110px) 6vw;
+}
+.reach-demo h2 + p {
+  color: #d4e6df;
+}
+.reach-demo button {
+  color: var(--deep);
+  background: var(--mint);
+}
+@media (max-width: 1120px) {
+  .reach-page { --edge: 4vw; }
+  .reach-body { --panel-pad: 28px; grid-template-columns: 38% minmax(0, 1fr); }
+  .reach-topics button { column-gap: 10px; }
+  .reach-fields :is(input, select) { font-size: 15px; }
+}
+@media (max-width: 960px) {
+  .reach-body {
+    grid-template-columns: 100%;
+    margin-top: -42px;
+  }
+  .reach-form { grid-row: 1; }
+  .reach-intro { border-radius: 0 0 24px 24px; }
+  .reach-fields :is(input, select) { font-size: 16px; }
+}
+@media (max-width: 700px) {
+  .reach-page { --edge: 4vw; }
+  .reach-body { --panel-pad: clamp(18px, 5.5vw, 30px); }
+  .reach-body > * { padding-block: 28px; }
+  .reach-topics strong { font-size: 16px; }
+  .reach-hero {
+    padding-block: 116px 96px;
+  }
+  .reach-hero::after {
+    background: linear-gradient(#051d187a, #061e18c4 55%, #061e1899);
+  }
+  .reach-fields {
+    grid-template-columns: 100%;
+    gap: 16px;
+  }
+  .reach-demo {
+    grid-template-columns: 100%;
+  }
+  .reach-demo img {
+    height: 66vw;
+    min-height: 0;
+  }
+  .reach-caption {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reach-hero > div > *,
+  .reach-body,
+  .reach-feedback,
+  .reach-fields small,
+  .reach-demo.is-visible > div {
+    animation: reach-in 0.58s var(--slide-ease) backwards;
+  }
+  .reach-hero h1 {
+    animation-delay: 0.1s;
+  }
+  .reach-hero h1 + p,
+  .reach-demo.is-visible > div {
+    animation-delay: 0.18s;
+  }
+  .reach-body {
+    animation-delay: 0.14s;
+  }
+}
+@keyframes reach-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reach-page * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

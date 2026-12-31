@@ -1,0 +1,67 @@
+/* Kam jagah mein links ke groups ek ke neeche ek aate hain. */
+.site-foot {
+  padding: clamp(56px, 6vw, 100px) 6% 36px;
+  color: #c3d9d3;
+  background: radial-gradient(ellipse at top left, #12463f, transparent 58%), #072622;
+  font: 400 14px/1.6 var(--body);
+}
+.foot-main, .foot-base {
+  max-width: 1440px;
+  margin-inline: auto;
+}
+.foot-main {
+  display: grid;
+  grid-template-columns: 1.2fr .65fr 1.1fr 1fr;
+  gap: clamp(30px, 4vw, 76px);
+  padding-bottom: 56px;
+}
+.site-foot .foot-brand {
+  color: white;
+  font: 700 30px/1.1 var(--body);
+  letter-spacing: -.06em;
+}
+.foot-main p {
+  max-width: 30ch;
+  margin: 16px 0 24px;
+}
+.foot-main h2 {
+  color: var(--mint);
+  margin: 6px 0 20px;
+  font: 600 12px var(--body);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.site-foot a:not(.demo-link) {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 9px;
+  padding-block: 5px;
+  overflow-wrap: anywhere;
+  transition: color .25s, transform .3s var(--slide-ease);
+}
+.site-foot a:not(.demo-link):is(:hover, :focus-visible) {
+  color: var(--mint);
+  transform: translateX(4px);
+}
+.foot-base {
+  border-top: 1px solid #b9f3df36;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 24px 88px 0 0;
+  font-size: 13px;
+}
+.foot-base span {
+  margin-right: auto;
+}
+@media (max-width: 1120px) {
+  .foot-main { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 660px) {
+  .foot-main { grid-template-columns: 1fr; }
+  .foot-main h2 { margin-bottom: 10px; }
+  .foot-base { padding: 22px 0 60px; }
+  .foot-base span { width: 100%; }
+}
